@@ -5,6 +5,7 @@ import Base from '../layouts/Base.astro';
 import DatiAccount from '../components/isole/DatiAccount.tsx';
 import ElencoPreferiti from '../components/isole/ElencoPreferiti.tsx';
 import SerieSeguite from '../components/isole/SerieSeguite.tsx';
+import { eventiDi, testoQuota } from '../lib/eventi';
 import { prenotazioniDi } from '../lib/prenotazioni';
 import { chiaveFotoDi } from '../lib/foto-profilo';
 import { profiloDi } from '../lib/profilo';
@@ -15,11 +16,13 @@ const utente = Astro.locals.utente;
 if (!utente) return Astro.redirect('/accedi?torna=/account');
 Astro.response.headers.set('cache-control', 'private, no-store');
 
-const [prenotazioni, profilo, chiaveFoto] = await Promise.all([
+const [prenotazioni, profilo, chiaveFoto, mieiEventi] = await Promise.all([
   prenotazioniDi(utente.id),
   profiloDi(utente.id),
   chiaveFotoDi(utente.id),
+  eventiDi(utente.id),
 ]);
+const eventiProssimi = mieiEventi.filter((e) => !e.passato);
 const nome = profilo?.nome ?? utente.nome;
 const benvenuto = Astro.url.searchParams.has('benvenuto');
 const prenotazioniAperte = prenotazioni.filter((p) =>
@@ -37,6 +40,7 @@ const SEZIONI = [
   { id: 'prenotazioni', nome: 'Prenotazioni' },
   { id: 'preferiti', nome: 'Preferiti' },
   { id: 'serie', nome: 'Serie che segui' },
+  { id: 'eventi', nome: 'I miei eventi' },
   { id: 'dati', nome: 'I miei dati' },
 ];
 ---
@@ -82,6 +86,7 @@ const SEZIONI = [
           <a href={'#' + s.id} class="sezione" data-sezione={s.id}>
             {s.nome}
             {s.id === 'prenotazioni' && <span class="numero">{prenotazioniAperte.length}</span>}
+            {s.id === 'eventi' && <span class="numero">{eventiProssimi.length}</span>}
             {(s.id === 'preferiti' || s.id === 'serie') && (
               <span class="numero" data-conta={s.id}>
                 0
@@ -143,6 +148,35 @@ const SEZIONI = [
         <SerieSeguite client:load />
       </section>
 
+      <section class="riquadro pannello" id="eventi">
+        <h2 class="pesante">I miei eventi</h2>
+        {mieiEventi.length === 0 ? (
+          <p class="vuoto">
+            Non sei iscritto a nessun evento. Tornei e serate li trovi nella pagina{' '}
+            <a href="/eventi">Eventi</a>.
+          </p>
+        ) : (
+          <ul class="prenotazioni">
+            {mieiEventi.map((e) => (
+              <li class:list={['prenotazione', { annullata: e.passato }]}>
+                <a href={'/eventi?linea=' + e.linea + '#evento-' + e.id} class="pesante titolo">
+                  {e.titolo}
+                </a>
+                <span class="dettaglio">
+                  {dataLunga(e.data)}, ore {e.ora} · {testoQuota(e.quota)}
+                </span>
+                <span class="stato">{e.passato ? 'Passato' : 'Iscritto'}</span>
+                {!e.passato && (
+                  <button type="button" class="annulla" data-annulla-evento={e.id}>
+                    Annulla iscrizione
+                  </button>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
       <section class="riquadro pannello" id="dati">
         <h2 class="pesante">I miei dati</h2>
         <DatiAccount client:visible nome={nome} email={utente.email} telefono={profilo?.telefono ?? ''} />
@@ -196,6 +230,22 @@ const SEZIONI = [
     });
     scollegaAccount();
     location.href = '/';
+  });
+
+  document.addEventListener('click', async (evento) => {
+    const pulsante = (evento.target as Element).closest<HTMLButtonElement>('[data-annulla-evento]');
+    if (!pulsante || !confirm('Annullare l’iscrizione? Il posto torna libero per altri.')) return;
+    pulsante.disabled = true;
+    const risposta = await fetch('/api/eventi/iscrizioni', {
+      method: 'DELETE',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ evento: pulsante.dataset.annullaEvento }),
+    });
+    if (risposta.ok) location.reload();
+    else {
+      const corpo = await risposta.json().catch(() => ({}));
+      pulsante.textContent = corpo.errore ?? 'Non riuscito';
+    }
   });
 
   document.addEventListener('click', async (evento) => {

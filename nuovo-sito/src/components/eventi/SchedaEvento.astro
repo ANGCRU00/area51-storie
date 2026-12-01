@@ -1,0 +1,245 @@
+---
+/* Scheda di un evento: data, tipo, titolo, ora e quota, posti. Nella pagina /eventi ha i dettagli e il pulsante
+   Iscriviti (gestito da AzioniEventi.astro); in home è compatta e porta alla pagina degli eventi. */
+import { etichettaEvento, partiData, postiRimasti, testoQuota, type EventoConPosti } from '../../lib/eventi';
+
+interface Props {
+  evento: EventoConPosti;
+  compatta?: boolean;
+}
+const { evento: e, compatta = false } = Astro.props;
+const { giorno, numero, mese } = partiData(e.data);
+const rimasti = postiRimasti(e);
+const completo = rimasti === 0;
+const percentuale = e.posti ? Math.min(100, Math.round((e.occupati / e.posti) * 100)) : 0;
+const Contenitore = compatta ? 'a' : 'article';
+---
+
+<Contenitore
+  class="evento"
+  href={compatta ? '/eventi?linea=' + e.linea : undefined}
+  id={compatta ? undefined : 'evento-' + e.id}
+>
+  <div class="alto">
+    <div class="data" aria-label={`${giorno} ${numero} ${mese}`}>
+      <span class="pesante piccolo">{giorno}</span>
+      <span class="pesante numero">{numero}</span>
+      <span class="pesante piccolo">{mese}</span>
+    </div>
+    <div class="dettagli">
+      <span class="pesante tipo">{etichettaEvento(e)}</span>
+      <h3 class="pesante nome">{e.titolo}</h3>
+      <p class="ora">
+        Ore {e.ora} · {testoQuota(e.quota)}
+      </p>
+    </div>
+  </div>
+
+  {!compatta && (e.formato || e.premi || e.descrizione) && (
+    <dl class="info">
+      {e.formato && (
+        <div>
+          <dt>Formato</dt>
+          <dd>{e.formato}</dd>
+        </div>
+      )}
+      {e.premi && (
+        <div>
+          <dt>In palio</dt>
+          <dd>{e.premi}</dd>
+        </div>
+      )}
+      {e.descrizione && <dd class="descrizione">{e.descrizione}</dd>}
+    </dl>
+  )}
+
+  <div class="posti">
+    <div class="posti-riga">
+      <span>{e.posti == null ? 'Posti senza limite' : `${e.occupati} / ${e.posti} posti occupati`}</span>
+      {rimasti != null && (
+        <span class="lime">
+          {completo ? 'Completo' : rimasti <= 2 ? `Solo ${rimasti} rimasti!` : `${rimasti} rimasti`}
+        </span>
+      )}
+    </div>
+    {e.posti != null && (
+      <div class="barra" aria-hidden="true">
+        <div style={'width:' + percentuale + '%'}></div>
+      </div>
+    )}
+  </div>
+
+  {!compatta && (
+    <div class="azioni" data-azioni-evento={e.id}>
+      <button type="button" class="pesante iscriviti" data-iscriviti={e.id} disabled={completo}>
+        {completo ? 'Posti esauriti' : 'Iscriviti'}
+      </button>
+    </div>
+  )}
+</Contenitore>
+
+<style>
+  .evento {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    height: 100%;
+    min-width: 0;
+    padding: 1.25rem;
+    border-radius: var(--raggio);
+    background: rgb(14 9 38 / 0.9);
+    border: 1px solid var(--linea-tenue);
+    transition: border-color var(--transizione);
+  }
+  a.evento:hover {
+    border-color: var(--lime);
+  }
+  .alto {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .data {
+    flex-shrink: 0;
+    width: 4.5rem;
+    border-radius: 0.75rem;
+    border: 1px solid rgb(185 230 46 / 0.4);
+    background: var(--inchiostro);
+    text-align: center;
+    padding-block: 0.5rem;
+  }
+  .data span {
+    display: block;
+  }
+  .piccolo {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--lime);
+    text-transform: uppercase;
+  }
+  .numero {
+    font-size: 1.875rem;
+    color: #fff;
+    line-height: 1;
+    margin-block: 0.25rem;
+  }
+  .dettagli {
+    min-width: 0;
+  }
+  .tipo {
+    display: inline-block;
+    background: rgb(91 33 182 / 0.6);
+    border: 1px solid var(--viola);
+    color: #fff;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.25rem 0.625rem;
+    border-radius: 0.375rem;
+    overflow-wrap: anywhere;
+  }
+  .nome {
+    font-size: 1rem;
+    color: #fff;
+    text-transform: uppercase;
+    margin-top: 0.5rem;
+    line-height: 1.375;
+    overflow-wrap: anywhere;
+    transition: color var(--transizione);
+  }
+  a.evento:hover .nome {
+    color: var(--lime);
+  }
+  .ora {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--testo-tenue);
+    margin-top: 0.25rem;
+  }
+  .info {
+    display: grid;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--testo-tenue);
+    overflow-wrap: anywhere;
+  }
+  .info div {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .info dt {
+    font-weight: 900;
+    color: #fff;
+  }
+  .descrizione {
+    line-height: 1.5;
+    white-space: pre-line;
+  }
+  .posti {
+    margin-top: auto;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .posti-riga {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--testo-tenue);
+  }
+  .barra {
+    height: 0.5rem;
+    border-radius: var(--raggio-pillola);
+    background: rgb(255 255 255 / 0.1);
+    overflow: hidden;
+  }
+  .barra div {
+    height: 100%;
+    background: var(--lime);
+    border-radius: var(--raggio-pillola);
+  }
+  .azioni {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1rem;
+  }
+  .iscriviti {
+    font-size: 0.8rem;
+    padding: 0.55rem 1.1rem;
+    border-radius: var(--raggio-pillola);
+    border-bottom-left-radius: 4px;
+    background: var(--viola);
+    color: #fff;
+    box-shadow: var(--ombra-brutal-lime);
+    transition: background-color var(--transizione);
+  }
+  .iscriviti:hover {
+    background: var(--viola-acceso);
+  }
+  .iscriviti:disabled {
+    background: #3a2f5e;
+    box-shadow: none;
+    cursor: default;
+  }
+  .azioni :global(.iscritto) {
+    font-size: 0.8rem;
+    font-weight: 900;
+    color: var(--lime);
+  }
+  .azioni :global(.annulla-iscrizione) {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--testo-tenue);
+    text-decoration: underline;
+  }
+  .azioni :global(.avviso-evento) {
+    flex-basis: 100%;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #fb923c;
+  }
+</style>

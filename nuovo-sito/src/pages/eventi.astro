@@ -1,0 +1,239 @@
+---
+/* Eventi e tornei: quelli pubblicati dal gestore e non ancora passati, filtrabili per famiglia (?linea=).
+   Iscrizione con l'account; lo stato "iscritto" lo aggiunge lo script dopo il caricamento, perché la pagina è
+   uguale per tutti (cache). */
+import Base from '../layouts/Base.astro';
+import Percorso from '../components/comuni/Percorso.astro';
+import SchedaEvento from '../components/eventi/SchedaEvento.astro';
+import { DESCRIZIONE_LINEA, NOME_LINEA, prossimiEventi, type Linea } from '../lib/eventi';
+import { impostaCachePaginaDinamica } from '../lib/cache';
+
+export const prerender = false;
+const richiesta = Astro.url.searchParams.get('linea') ?? '';
+const linea = (Object.keys(NOME_LINEA) as Linea[]).find((l) => l === richiesta);
+const elenco = await prossimiEventi(linea);
+impostaCachePaginaDinamica(Astro.response.headers);
+
+const SCELTE: { valore: Linea | ''; testo: string }[] = [
+  { valore: '', testo: 'Tutti' },
+  ...(Object.keys(NOME_LINEA) as Linea[]).map((l) => ({ valore: l, testo: NOME_LINEA[l] })),
+];
+---
+
+<Base
+  titolo="Eventi e tornei · Area 51 Fumetteria Barletta"
+  descrizione="Tornei di carte, serate di giochi da tavolo e gioco di ruolo da Area 51 a Barletta."
+>
+  <div class="contenitore pagina">
+    <Percorso voci={[{ testo: 'Eventi' }]} />
+    <header class="testa">
+      <span class="bollino">Eventi</span>
+      <h1 class="pesante">Eventi e tornei</h1>
+      <p class="introduzione">
+        {linea
+          ? DESCRIZIONE_LINEA[linea] + '.'
+          : 'Tornei di carte, serate di giochi da tavolo e gioco di ruolo.'}{' '}
+        Ti iscrivi dal sito con il tuo account e paghi l'eventuale quota in negozio.
+      </p>
+    </header>
+
+    <nav class="scelte" aria-label="Tipo di evento">
+      {SCELTE.map((s) => (
+        <a
+          href={s.valore ? '/eventi?linea=' + s.valore : '/eventi'}
+          class="scelta"
+          aria-current={(linea ?? '') === s.valore ? 'true' : undefined}
+        >
+          {s.testo}
+        </a>
+      ))}
+    </nav>
+
+    {elenco.length ? (
+      <ul class="lista">
+        {elenco.map((e) => (
+          <li>
+            <SchedaEvento evento={e} />
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <div class="vuoto">
+        <svg class="alieno" aria-hidden="true">
+          <use href="#alieno" />
+        </svg>
+        <div>
+          <p class="pesante">Nessun evento in calendario, per ora.</p>
+          <p>
+            Il calendario lo pubblica il negozio: torna a trovarci, o chiedi in negozio cosa bolle in pentola.
+          </p>
+        </div>
+      </div>
+    )}
+  </div>
+</Base>
+
+<script>
+  /* Pulsanti Iscriviti: segna gli eventi a cui il visitatore è già iscritto, iscrive e annulla.
+     Senza account porta alla pagina di accesso e poi riporta qui. */
+  async function chiama(metodo: 'GET' | 'POST' | 'DELETE', evento?: string) {
+    const risposta = await fetch('/api/eventi/iscrizioni', {
+      method: metodo,
+      headers: evento ? { 'content-type': 'application/json' } : undefined,
+      body: evento ? JSON.stringify({ evento }) : undefined,
+    });
+    if (risposta.status === 401 && metodo !== 'GET') {
+      location.href = '/accedi?torna=' + encodeURIComponent(location.pathname + location.search);
+      return null;
+    }
+    const corpo = await risposta.json().catch(() => ({}));
+    return { ok: risposta.ok, corpo };
+  }
+
+  function mostraIscritto(id: string) {
+    const azioni = document.querySelector<HTMLElement>(`[data-azioni-evento="${id}"]`);
+    if (!azioni) return;
+    azioni.innerHTML = '';
+    const segno = document.createElement('span');
+    segno.className = 'iscritto';
+    segno.textContent = 'Sei iscritto ✓';
+    const annulla = document.createElement('button');
+    annulla.type = 'button';
+    annulla.className = 'annulla-iscrizione';
+    annulla.dataset.annullaIscrizione = id;
+    annulla.textContent = 'Annulla iscrizione';
+    azioni.append(segno, annulla);
+  }
+
+  function avvisa(id: string, testo: string) {
+    const azioni = document.querySelector<HTMLElement>(`[data-azioni-evento="${id}"]`);
+    if (!azioni) return;
+    azioni.querySelector('.avviso-evento')?.remove();
+    const avviso = document.createElement('p');
+    avviso.className = 'avviso-evento';
+    avviso.setAttribute('role', 'status');
+    avviso.textContent = testo;
+    azioni.append(avviso);
+  }
+
+  document.addEventListener('click', async (evento) => {
+    const bersaglio = evento.target as Element;
+    const iscriviti = bersaglio.closest<HTMLButtonElement>('[data-iscriviti]');
+    const annulla = bersaglio.closest<HTMLButtonElement>('[data-annulla-iscrizione]');
+    if (iscriviti) {
+      iscriviti.disabled = true;
+      const esito = await chiama('POST', iscriviti.dataset.iscriviti);
+      if (!esito) return;
+      if (esito.ok) location.reload();
+      else {
+        iscriviti.disabled = false;
+        avvisa(iscriviti.dataset.iscriviti ?? '', esito.corpo.errore ?? 'Iscrizione non riuscita: riprova.');
+      }
+    } else if (annulla) {
+      if (!confirm('Annullare l’iscrizione? Il posto torna libero per altri.')) return;
+      annulla.disabled = true;
+      const esito = await chiama('DELETE', annulla.dataset.annullaIscrizione);
+      if (esito?.ok) location.reload();
+      else if (esito) {
+        annulla.disabled = false;
+        avvisa(annulla.dataset.annullaIscrizione ?? '', esito.corpo.errore ?? 'Non riuscito: riprova.');
+      }
+    }
+  });
+
+  if (document.querySelector('[data-iscriviti]')) {
+    chiama('GET').then((esito) => {
+      if (esito?.ok) (esito.corpo.eventi as string[]).forEach(mostraIscritto);
+    });
+  }
+</script>
+
+<style>
+  .pagina {
+    padding-block: 2rem 4rem;
+  }
+  @media (min-width: 1024px) {
+    .pagina {
+      padding-top: 3rem;
+    }
+  }
+  .testa {
+    margin-bottom: 1.5rem;
+  }
+  .testa .bollino {
+    margin-bottom: 0.75rem;
+  }
+  h1 {
+    font-size: 2rem;
+    line-height: 1.1;
+    color: #fff;
+  }
+  @media (min-width: 640px) {
+    h1 {
+      font-size: 3rem;
+    }
+  }
+  .introduzione {
+    margin-top: 0.75rem;
+    max-width: 48rem;
+    font-weight: 600;
+    color: var(--testo-tenue);
+    line-height: 1.6;
+  }
+  .scelte {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .scelta {
+    padding: 0.5rem 1rem;
+    border-radius: var(--raggio-pillola);
+    border: 1px solid var(--linea);
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #fff;
+  }
+  .scelta:hover {
+    border-color: var(--lime);
+  }
+  .scelta[aria-current='true'] {
+    background: var(--lime);
+    border-color: var(--lime);
+    color: #000;
+  }
+  .lista {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .lista {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1280px) {
+    .lista {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .vuoto {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 2rem 1.5rem;
+    border-radius: var(--raggio);
+    border: 1px dashed var(--linea);
+    color: var(--testo-tenue);
+    font-weight: 600;
+  }
+  .vuoto .pesante {
+    color: #fff;
+    margin-bottom: 0.25rem;
+  }
+  .alieno {
+    flex: none;
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+</style>

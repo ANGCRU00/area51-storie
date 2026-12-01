@@ -55,6 +55,12 @@ Niente Tailwind: ogni componente ha il suo CSS. Analisi tecnica completa: vedi C
 - Avviso al negozio per nuove prenotazioni e richieste: impostare la variabile `EMAIL_NEGOZIO` (online in
   `wrangler.jsonc` o come segreto). Senza, non parte nessun avviso: le novità si vedono nell'area gestore.
 
+## Eventi e tornei (fase 8)
+
+- Il gestore crea gli eventi nella sezione **Eventi** dell'area gestore (in bozza finché non li pubblica); si vedono in
+  `/eventi` e in home. I clienti si iscrivono con l'account (`/api/eventi/iscrizioni`), con i posti contati sul server.
+- Tabelle `eventi` e `iscrizioni` (migrazione 0008), logica in `src/lib/eventi.ts` e `src/lib/gestore/eventi.ts`.
+
 ## Uscite da Starshop (fase 6)
 
 - Se Starshop mette un titolo nella categoria sbagliata, il gestore la corregge dalla scheda Uscite (tendina

@@ -3,20 +3,22 @@
    pulsanti, e a destra il disco volante con il raggio che solleva la scheda in evidenza. */
 import StatoNegozio from '../isole/StatoNegozio.tsx';
 import RiquadroInfo from './RiquadroInfo.astro';
-import dati from '../../data/provvisori.json';
+import { partiData, type EventoConPosti } from '../../lib/eventi';
 import type { Prodotto } from '../../lib/prodotti';
 interface Props {
   ultimo?: Prodotto;
+  prossimoEvento?: EventoConPosti;
 }
-const { ultimo } = Astro.props;
+const { ultimo, prossimoEvento: ev } = Astro.props;
 
-const ev = dati.eventi[0];
-const evento = ev
-  ? {
-      titolo: 'Prossimo evento: ' + ev.titolo,
-      sotto: ev.giorno + ' ' + ev.numero + ' ' + ev.mese + ', ore ' + ev.ora,
-    }
-  : { titolo: 'Prossimo evento', sotto: 'Tornei, serate e avventure in negozio' };
+const quando = ev && partiData(ev.data);
+const evento =
+  ev && quando
+    ? {
+        titolo: 'Prossimo evento: ' + ev.titolo,
+        sotto: `${quando.giorno} ${quando.numero} ${quando.mese}, ore ${ev.ora}`,
+      }
+    : { titolo: 'Prossimo evento', sotto: 'Tornei, serate e avventure in negozio' };
 const arrivo = ultimo
   ? {
       titolo: 'Appena uscito: ' + ultimo.titolo,

@@ -334,5 +334,57 @@ export const serieSeguite = sqliteTable(
   (t) => [primaryKey({ columns: [t.utenteId, t.nome, t.editore] })],
 );
 
+/* Eventi e tornei del negozio: li crea il gestore. linea = famiglia della home (carte in tavola, serate di giochi da
+   tavolo, gioco di ruolo). quota: 0 = gratis, null = da definire. posti: null = senza limite. */
+export const LINEE_EVENTO = ['carte', 'serate', 'ruolo'] as const;
+export const eventi = sqliteTable(
+  'eventi',
+  {
+    id: text('id').primaryKey().$defaultFn(idCasuale),
+    titolo: text('titolo').notNull(),
+    linea: text('linea', { enum: LINEE_EVENTO }).notNull(),
+    /** gioco o tema (Magic, Pokémon, D&D...), facoltativo */
+    gioco: text('gioco'),
+    /** torneo, draft, prerelease, serata, sessione... facoltativo */
+    tipo: text('tipo'),
+    data: text('data').notNull(),
+    ora: text('ora').notNull(),
+    quota: real('quota'),
+    posti: integer('posti'),
+    formato: text('formato'),
+    premi: text('premi'),
+    descrizione: text('descrizione'),
+    pubblicato: integer('pubblicato', { mode: 'boolean' }).notNull().default(false),
+    creatoIl: text('creato_il').notNull().default(adesso),
+    aggiornatoIl: text('aggiornato_il').notNull().default(adesso),
+  },
+  (t) => [
+    index('eventi_data').on(t.data),
+    check('eventi_linea_valida', sql`${t.linea} IN ('carte', 'serate', 'ruolo')`),
+  ],
+);
+
+/* Iscrizioni agli eventi dei clienti con account (una per cliente ed evento; annullata = posto liberato). */
+export const STATI_ISCRIZIONE = ['iscritto', 'annullato'] as const;
+export const iscrizioni = sqliteTable(
+  'iscrizioni',
+  {
+    id: text('id').primaryKey().$defaultFn(idCasuale),
+    eventoId: text('evento_id')
+      .notNull()
+      .references(() => eventi.id, { onDelete: 'cascade' }),
+    utenteId: text('utente_id')
+      .notNull()
+      .references(() => utenti.id, { onDelete: 'cascade' }),
+    stato: text('stato', { enum: STATI_ISCRIZIONE }).notNull().default('iscritto'),
+    creataIl: text('creata_il').notNull().default(adesso),
+    aggiornataIl: text('aggiornata_il').notNull().default(adesso),
+  },
+  (t) => [index('iscrizioni_evento').on(t.eventoId, t.stato), index('iscrizioni_utente').on(t.utenteId)],
+);
+
+export type Evento = typeof eventi.$inferSelect;
+export type Iscrizione = typeof iscrizioni.$inferSelect;
+
 export type Utente = typeof utenti.$inferSelect;
 export type Prenotazione = typeof prenotazioni.$inferSelect;

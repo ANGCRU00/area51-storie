@@ -4,6 +4,7 @@
    con le interfacce /api/gestore/*, protette da soloGestore. */
 import { count, eq, inArray } from 'drizzle-orm';
 import Base from '../layouts/Base.astro';
+import EventiGestore from '../components/isole/gestore/EventiGestore.tsx';
 import PrenotazioniGestore from '../components/isole/gestore/PrenotazioniGestore.tsx';
 import RichiesteGestore from '../components/isole/gestore/RichiesteGestore.tsx';
 import SerieGestore from '../components/isole/gestore/SerieGestore.tsx';
@@ -32,6 +33,7 @@ const SEZIONI = [
   { id: 'prenotazioni', nome: 'Prenotazioni', numero: daConfermare?.n ?? 0, nota: 'da confermare' },
   { id: 'richieste', nome: 'Richieste', numero: nuoveRichieste?.n ?? 0, nota: 'nuove' },
   { id: 'uscite', nome: 'Uscite', numero: usciteDaControllare, nota: 'da controllare' },
+  { id: 'eventi', nome: 'Eventi' },
   { id: 'serie', nome: 'Genere e 18+', numero: undefined, nota: `${serieConfermate?.n ?? 0} confermate` },
 ];
 const generi = Object.entries(NOME_GENERE) as [string, string][];
@@ -80,6 +82,15 @@ const generi = Object.entries(NOME_GENERE) as [string, string][];
         sincronizzazione non cambia queste scelte.
       </p>
       <UsciteGestore client:visible />
+    </section>
+
+    <section class="riquadro pannello" id="eventi">
+      <h2 class="pesante">Eventi e tornei</h2>
+      <p class="nota">
+        Crea gli eventi e pubblicali quando sono pronti: si vedono nella pagina Eventi e in home. I clienti si
+        iscrivono con il loro account e ricevono un'email di conferma.
+      </p>
+      <EventiGestore client:visible />
     </section>
 
     <section class="riquadro pannello" id="serie">
