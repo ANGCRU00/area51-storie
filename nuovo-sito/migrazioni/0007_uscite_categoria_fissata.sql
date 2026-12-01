@@ -1,0 +1,1 @@
+ALTER TABLE `uscite` ADD `categoria_fissata` integer DEFAULT false NOT NULL;

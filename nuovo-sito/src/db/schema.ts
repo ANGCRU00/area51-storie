@@ -40,6 +40,8 @@ export const uscite = sqliteTable(
     /** chiave del file in R2 (es. "copertine/00001DCNE0075.jpg"); '' = nessuna copertina disponibile; null = da scaricare */
     copertina: text('copertina'),
     categoria: text('categoria', { enum: ['manga', 'fumetti', 'tcg', 'giochi'] }),
+    /** vero quando il gestore ha corretto la categoria: la sincronizzazione notturna non la cambia più */
+    categoriaFissata: integer('categoria_fissata', { mode: 'boolean' }).notNull().default(false),
     /** cosa dice Starshop (lo scrive la sincronizzazione notturna; null = non si sa, per esempio uscite a mano):
         ordinabile; non_ordinabile (ordinabileDaB2b falso: promozioni, omaggi, TCG a quote); esaurito (isEsaurito);
         ritirato (pubblicatoB2b falso: tolto dal portale, non si mostra sul sito). Si prenota solo con

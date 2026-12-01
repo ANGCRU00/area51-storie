@@ -187,6 +187,19 @@ a.titolo:hover {
   height: 1.05rem;
   accent-color: var(--lime);
 }
+.campi select {
+  background: var(--notte);
+  border: 1px solid var(--linea);
+  border-radius: 0.5rem;
+  padding: 0.3rem 0.5rem;
+  color: #fff;
+  color-scheme: dark;
+}
+.fissata {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--lime);
+}
 .campi input[type='date'] {
   background: var(--notte);
   border: 1px solid var(--linea);

@@ -28,6 +28,7 @@ export async function uscitePerIlGestore(filtro: FiltroUscite, cerca: string, pa
         titolo: uscite.titolo,
         editore: uscite.editore,
         categoria: uscite.categoria,
+        categoriaFissata: uscite.categoriaFissata,
         dataUscita: uscite.dataUscita,
         dataLimite: uscite.dataLimite,
         visibile: uscite.visibile,
@@ -47,7 +48,16 @@ export async function uscitePerIlGestore(filtro: FiltroUscite, cerca: string, pa
   return { righe, totale: totale?.n ?? 0 };
 }
 
-export type ModificaUscita = { visibile?: boolean; dataLimite?: string | null };
+export const CATEGORIE_USCITE = ['manga', 'fumetti', 'tcg', 'giochi'] as const;
+export type CategoriaUscita = (typeof CATEGORIE_USCITE)[number];
+
+/** Una categoria scelta dal gestore resta fissata: la sincronizzazione notturna non la cambia più. */
+export type ModificaUscita = {
+  visibile?: boolean;
+  dataLimite?: string | null;
+  categoria?: CategoriaUscita;
+  categoriaFissata?: boolean;
+};
 
 export async function modificaUscita(id: string, modifica: ModificaUscita) {
   if (!Object.keys(modifica).length) return null;
@@ -55,6 +65,12 @@ export async function modificaUscita(id: string, modifica: ModificaUscita) {
     .update(uscite)
     .set({ ...modifica, aggiornatoIl: new Date().toISOString().slice(0, 19) + 'Z' })
     .where(eq(uscite.id, id))
-    .returning({ id: uscite.id, visibile: uscite.visibile, dataLimite: uscite.dataLimite });
+    .returning({
+      id: uscite.id,
+      visibile: uscite.visibile,
+      dataLimite: uscite.dataLimite,
+      categoria: uscite.categoria,
+      categoriaFissata: uscite.categoriaFissata,
+    });
   return aggiornata ?? null;
 }

@@ -1,12 +1,15 @@
 /* /api/gestore/uscite. Chi può usarla: SOLO il gestore (soloGestore).
    GET ?filtro=prossime|nascoste|tutte&cerca=&pagina=: le uscite, 50 per pagina.
-   PATCH {id, visibile?, dataLimite?}: mostra o nasconde sul sito, cambia l'ultimo giorno per prenotare (null = da confermare). */
+   PATCH {id, visibile?, dataLimite?, categoria?}: mostra o nasconde sul sito, cambia l'ultimo giorno per prenotare
+   (null = da confermare), corregge la categoria (resta fissata: la sincronizzazione notturna non la cambia più). */
 import type { APIRoute } from 'astro';
 import { errore, json, leggiJson, testo } from '../../../lib/api';
 import {
+  CATEGORIE_USCITE,
   FILTRI_USCITE,
   modificaUscita,
   uscitePerIlGestore,
+  type CategoriaUscita,
   type FiltroUscite,
   type ModificaUscita,
 } from '../../../lib/gestore/uscite';
@@ -47,6 +50,12 @@ export const PATCH: APIRoute = async (contesto) => {
     const data = dati.dataLimite === null ? null : testo(dati.dataLimite, 10);
     if (data !== null && !dataValida(data)) return errore('Data limite non valida (AAAA-MM-GG).');
     modifica.dataLimite = data;
+  }
+  if (dati && 'categoria' in dati) {
+    const categoria = testo(dati.categoria, 20);
+    if (!(CATEGORIE_USCITE as readonly string[]).includes(categoria)) return errore('Categoria non valida.');
+    modifica.categoria = categoria as CategoriaUscita;
+    modifica.categoriaFissata = true;
   }
   if (!Object.keys(modifica).length) return errore('Niente da cambiare.');
 

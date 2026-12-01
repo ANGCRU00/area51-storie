@@ -1,4 +1,5 @@
-/* Isola dell'area gestore: le prossime uscite. Per ognuna: mostrarla sul sito o no, e l'ultimo giorno per prenotare. */
+/* Isola dell'area gestore: le prossime uscite. Per ognuna: mostrarla sul sito o no, l'ultimo giorno per prenotare
+   e la categoria (per correggere gli errori di Starshop: una volta scelta, la sincronizzazione non la cambia più). */
 import { useEffect, useState } from 'react';
 import { chiamaGestore, dataBreve, euro } from '../../../lib/gestore-browser';
 import css from './Gestore.module.css';
@@ -8,6 +9,7 @@ type Uscita = {
   titolo: string;
   editore: string | null;
   categoria: string | null;
+  categoriaFissata: boolean;
   dataUscita: string | null;
   dataLimite: string | null;
   visibile: boolean;
@@ -25,6 +27,15 @@ const FILTRI = [
 ];
 const PER_PAGINA = 50;
 
+const CATEGORIE = [
+  { valore: 'manga', testo: 'Manga' },
+  { valore: 'fumetti', testo: 'Fumetti' },
+  { valore: 'tcg', testo: 'TCG' },
+  { valore: 'giochi', testo: 'Giochi' },
+];
+
+type Modifica = { visibile?: boolean; dataLimite?: string | null; categoria?: string };
+
 /** Avvisi su ciò che dice Starshop: questi titoli sul sito non si prenotano (o non si vedono, se ritirati). */
 const AVVISO_DISTRIBUTORE: Record<string, string> = {
   non_ordinabile: 'Starshop: non ordinabile (promozione, omaggio o quote): sul sito niente Prenota',
@@ -36,14 +47,12 @@ function RigaUscita({ uscita, aggiorna }: { uscita: Uscita; aggiorna: (u: Uscita
   const [errore, setErrore] = useState('');
   const [salvato, setSalvato] = useState(false);
 
-  async function salva(modifica: { visibile?: boolean; dataLimite?: string | null }) {
+  async function salva(modifica: Modifica) {
     setErrore('');
     try {
-      const dati = await chiamaGestore<{ uscita: Pick<Uscita, 'visibile' | 'dataLimite'> }>(
-        'uscite',
-        'PATCH',
-        { id: uscita.id, ...modifica },
-      );
+      const dati = await chiamaGestore<{
+        uscita: Pick<Uscita, 'visibile' | 'dataLimite' | 'categoria' | 'categoriaFissata'>;
+      }>('uscite', 'PATCH', { id: uscita.id, ...modifica });
       aggiorna({ ...uscita, ...dati.uscita });
       setSalvato(true);
       setTimeout(() => setSalvato(false), 1500);
@@ -74,7 +83,6 @@ function RigaUscita({ uscita, aggiorna }: { uscita: Uscita; aggiorna: (u: Uscita
         <p className={css.dettaglio}>
           {[
             uscita.editore,
-            uscita.categoria,
             uscita.dataUscita && 'esce il ' + dataBreve(uscita.dataUscita),
             euro(uscita.prezzo),
           ]
@@ -101,6 +109,18 @@ function RigaUscita({ uscita, aggiorna }: { uscita: Uscita; aggiorna: (u: Uscita
               max={uscita.dataUscita ?? undefined}
               onChange={(e) => salva({ dataLimite: e.target.value || null })}
             />
+          </label>
+          <label>
+            Categoria
+            <select value={uscita.categoria ?? ''} onChange={(e) => salva({ categoria: e.target.value })}>
+              {!uscita.categoria && <option value="">da scegliere</option>}
+              {CATEGORIE.map((c) => (
+                <option key={c.valore} value={c.valore}>
+                  {c.testo}
+                </option>
+              ))}
+            </select>
+            {uscita.categoriaFissata && <span className={css.fissata}>scelta da te</span>}
           </label>
           {uscita.dataLimite && (
             <button type="button" className={css.togli} onClick={() => salva({ dataLimite: null })}>

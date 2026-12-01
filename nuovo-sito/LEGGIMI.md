@@ -57,6 +57,9 @@ Niente Tailwind: ogni componente ha il suo CSS. Analisi tecnica completa: vedi C
 
 ## Uscite da Starshop (fase 6)
 
+- Se Starshop mette un titolo nella categoria sbagliata, il gestore la corregge dalla scheda Uscite (tendina
+  "Categoria"): la scelta resta fissata (`categoria_fissata`, migrazione 0007) e la sincronizzazione notturna non la cambia.
+
 - Un **Worker separato con Cron** aggiorna ogni notte la tabella `uscite` (prossimi 60 giorni) e scarica in R2 le
   copertine mancanti. Il suo codice sta in `privato/worker-starshop/` (esclusa da git: il repository è pubblico),
   con il suo `LEGGIMI.md` per provarlo e pubblicarlo. Non tocca `visibile` e `data_limite`, che decide il gestore.

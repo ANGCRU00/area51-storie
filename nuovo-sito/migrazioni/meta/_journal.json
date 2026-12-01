@@ -50,6 +50,13 @@
       "when": 1796117525260,
       "tag": "0006_uscite_stato_distributore",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1796123228831,
+      "tag": "0007_uscite_categoria_fissata",
+      "breakpoints": true
     }
   ]
 }
