@@ -14,5 +14,10 @@
   ],
   "r2_buckets": [
     { "binding": "FILE", "bucket_name": "area51-file" }
+  ],
+  // collegamento privato al Worker Starshop (privato/worker-starshop): il magazzino cerca lì i codici sconosciuti.
+  // In locale funziona solo se anche quel Worker è acceso con wrangler dev; altrimenti si scrive l'articolo a mano.
+  "services": [
+    { "binding": "STARSHOP", "service": "area51-starshop" }
   ]
 }

@@ -61,6 +61,22 @@ Niente Tailwind: ogni componente ha il suo CSS. Analisi tecnica completa: vedi C
   `/eventi` e in home. I clienti si iscrivono con l'account (`/api/eventi/iscrizioni`), con i posti contati sul server.
 - Tabelle `eventi` e `iscrizioni` (migrazione 0008), logica in `src/lib/eventi.ts` e `src/lib/gestore/eventi.ts`.
 
+## Magazzino (copie in negozio)
+
+Area gestore, sezione **Magazzino**: scegli cosa stai facendo (È arrivato +1, Già in negozio +1, Venduto / tolgo −1,
+Solo cerca) e spara il codice a barre con la pistola. Un codice nuovo prende i dati dalle uscite, poi da Starshop
+(tramite il Worker `area51-starshop`, collegamento `STARSHOP` in `wrangler.jsonc`), altrimenti si scrive a mano.
+Ogni operazione si può annullare dalla scheda dell'articolo. Le copie restano giuste solo se anche le vendite in cassa
+vengono scansionate qui.
+
+In locale la ricerca su Starshop funziona solo con il Worker acceso (dalla cartella `nuovo-sito`):
+
+```
+npx wrangler dev --config ../privato/worker-starshop/wrangler.jsonc --port 8790 --persist-to .wrangler/state
+```
+
+Online va pubblicato prima il Worker, poi il sito.
+
 ## Uscite da Starshop (fase 6)
 
 - Se Starshop mette un titolo nella categoria sbagliata, il gestore la corregge dalla scheda Uscite (tendina

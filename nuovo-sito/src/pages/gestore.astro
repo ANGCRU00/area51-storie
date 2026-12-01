@@ -5,6 +5,7 @@
 import { count, eq, inArray } from 'drizzle-orm';
 import Base from '../layouts/Base.astro';
 import EventiGestore from '../components/isole/gestore/EventiGestore.tsx';
+import MagazzinoGestore from '../components/isole/gestore/MagazzinoGestore.tsx';
 import PrenotazioniGestore from '../components/isole/gestore/PrenotazioniGestore.tsx';
 import RichiesteGestore from '../components/isole/gestore/RichiesteGestore.tsx';
 import SerieGestore from '../components/isole/gestore/SerieGestore.tsx';
@@ -31,6 +32,7 @@ const [[daConfermare], [nuoveRichieste], [serieConfermate], usciteDaControllare]
 
 const SEZIONI = [
   { id: 'prenotazioni', nome: 'Prenotazioni', numero: daConfermare?.n ?? 0, nota: 'da confermare' },
+  { id: 'magazzino', nome: 'Magazzino' },
   { id: 'richieste', nome: 'Richieste', numero: nuoveRichieste?.n ?? 0, nota: 'nuove' },
   { id: 'uscite', nome: 'Uscite', numero: usciteDaControllare, nota: 'da controllare' },
   { id: 'eventi', nome: 'Eventi' },
@@ -67,6 +69,16 @@ const generi = Object.entries(NOME_GENERE) as [string, string][];
         quando confermi, quando è arrivata e se annulli.
       </p>
       <PrenotazioniGestore client:visible />
+    </section>
+
+    <section class="riquadro pannello" id="magazzino">
+      <h2 class="pesante">Magazzino</h2>
+      <p class="nota">
+        Scegli cosa stai facendo e passa la pistola sui codici a barre: ogni scansione aggiunge o toglie una
+        copia. Un articolo nuovo prende titolo, prezzo e copertina dalle uscite o da Starshop; se non c'è, lo
+        scrivi tu. Sul sito compare "disponibile in negozio" finché ci sono copie, poi "esaurito".
+      </p>
+      <MagazzinoGestore client:visible />
     </section>
 
     <section class="riquadro pannello" id="richieste">

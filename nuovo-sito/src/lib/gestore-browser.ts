@@ -2,7 +2,7 @@
    del server (in italiano). Senza accesso da gestore si torna alla pagina di accesso. */
 export async function chiamaGestore<T>(
   percorso: string,
-  metodo: 'GET' | 'PATCH' = 'GET',
+  metodo: 'GET' | 'POST' | 'PATCH' | 'DELETE' = 'GET',
   corpo?: object,
 ): Promise<T> {
   const risposta = await fetch('/api/gestore/' + percorso, {

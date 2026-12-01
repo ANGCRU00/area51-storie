@@ -1,7 +1,7 @@
 import type { Articolo, Uscita } from '../../db';
-import { oggi } from './formati';
+import { giorniFa, oggi } from './formati';
 import { autoreLeggibile, edizione, serieEVolume } from './titoli';
-import type { Categoria, Disponibilita, Prodotto } from './tipi';
+import { CATEGORIE, type Categoria, type Disponibilita, type Prodotto } from './tipi';
 
 const SOTTOCATEGORIE_FUMETTI = [
   'FUMETTO U.S.A.',
@@ -11,11 +11,13 @@ const SOTTOCATEGORIE_FUMETTI = [
   'ILLUSTRAZIONE',
 ];
 
-/** Stessa regola della sincronizzazione Starshop (privato/starshop-edge-function.ts, categoriaUscita). */
+/** Categoria del sito: già scritta (articoli creati dalle uscite, a mano o corretti dal gestore) oppure ricavata da
+    categoria e sottocategoria Starshop con la stessa regola della sincronizzazione (privato/worker-starshop). */
 export function categoriaDaStarshop(
   categoria: string | null,
   sottocategoria: string | null,
 ): Categoria | null {
+  if ((CATEGORIE as readonly (string | null)[]).includes(categoria)) return categoria as Categoria;
   const cat = (categoria ?? '').trim().toUpperCase();
   const sotto = (sottocategoria ?? '').trim().toUpperCase();
 
@@ -34,12 +36,16 @@ export const urlCopertina = (chiaveFile: string | null) => (chiaveFile ? '/file/
 const codiceSerieDaRiferimento = (riferimento: string | null) =>
   riferimento ? riferimento.replace(/\d{4}$/, '') : null;
 
-function disponibilitaArticolo(stato: Articolo['stato']): Disponibilita {
-  switch (stato) {
+export const GIORNI_APPENA_ARRIVATO = 7;
+
+function disponibilitaArticolo(articolo: Articolo): Disponibilita {
+  switch (articolo.stato) {
     case 'esaurito':
       return 'esaurito';
     case 'appena_arrivato':
-      return 'appena_arrivato';
+      return articolo.dataArrivo && articolo.dataArrivo >= giorniFa(GIORNI_APPENA_ARRIVATO)
+        ? 'appena_arrivato'
+        : 'in_negozio';
     case 'annunciato':
       return 'preordine';
     default:
@@ -65,7 +71,7 @@ export function daArticolo(articolo: Articolo): Prodotto {
     dataLimite: null,
     categoria,
     copertina: urlCopertina(articolo.copertina),
-    disponibilita: disponibilitaArticolo(articolo.stato),
+    disponibilita: disponibilitaArticolo(articolo),
     pagine: articolo.pagine,
     lingua: articolo.lingua,
     ristampa: null,

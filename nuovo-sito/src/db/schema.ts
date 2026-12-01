@@ -74,8 +74,9 @@ export const uscite = sqliteTable(
 export const uscitaSulSito = () =>
   sql`(${uscite.visibile} = 1 AND coalesce(${uscite.statoDistributore}, '') <> 'ritirato')`;
 
-/* Magazzino: articoli scansionati dal gestore (pistola barcode) e letti da Starshop, o creati a mano.
-   Stati al posto delle quantità: annunciato → appena_arrivato → disponibile → esaurito; da_verificare se non confermato. */
+/* Magazzino: articoli in negozio, scansionati dal gestore con la pistola (dati da uscite, da Starshop o scritti a mano).
+   `copie` = copie in negozio; lo stato segue le copie: appena_arrivato (carico, 7 giorni) → disponibile → esaurito
+   (0 copie). annunciato e da_verificare restano per gli articoli non ancora contati. */
 export const STATI_ARTICOLO = [
   'annunciato',
   'appena_arrivato',
@@ -111,6 +112,7 @@ export const articoli = sqliteTable(
     /** chiave del file in R2, come per le uscite */
     copertina: text('copertina'),
     stato: text('stato', { enum: STATI_ARTICOLO }).notNull().default('annunciato'),
+    copie: integer('copie').notNull().default(0),
     dataArrivo: text('data_arrivo'),
     esauritoFornitore: integer('esaurito_fornitore', { mode: 'boolean' }),
     visibile: integer('visibile', { mode: 'boolean' }).notNull().default(false),
@@ -128,6 +130,27 @@ export const articoli = sqliteTable(
       sql`${t.stato} IN ('annunciato', 'appena_arrivato', 'disponibile', 'esaurito', 'da_verificare')`,
     ),
   ],
+);
+
+/* Ogni scansione del magazzino (e ogni correzione a mano): serve per annullare un errore e per vedere cosa è
+   successo. copie_prima/stato_prima/arrivo_prima permettono di tornare esattamente a prima. */
+export const TIPI_MOVIMENTO = ['carico', 'inventario', 'vendita', 'rettifica'] as const;
+export const movimenti = sqliteTable(
+  'movimenti',
+  {
+    id: integer('id').primaryKey({ autoIncrement: true }),
+    articoloId: text('articolo_id')
+      .notNull()
+      .references(() => articoli.id, { onDelete: 'cascade' }),
+    tipo: text('tipo', { enum: TIPI_MOVIMENTO }).notNull(),
+    copiePrima: integer('copie_prima').notNull(),
+    copieDopo: integer('copie_dopo').notNull(),
+    statoPrima: text('stato_prima', { enum: STATI_ARTICOLO }).notNull(),
+    arrivoPrima: text('arrivo_prima'),
+    annullato: integer('annullato', { mode: 'boolean' }).notNull().default(false),
+    creatoIl: text('creato_il').notNull().default(adesso),
+  },
+  (t) => [index('movimenti_articolo').on(t.articoloId, t.id), index('movimenti_data').on(t.creatoIl)],
 );
 
 /* Richieste "Chiedicelo" dalla pagina /negozio. Le legge solo il gestore (fase 7). */
