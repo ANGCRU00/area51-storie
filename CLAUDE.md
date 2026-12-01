@@ -60,7 +60,7 @@ dalla sincronizzazione notturna). Quando si pubblica:
 3. Rifare online le conferme di **Genere e 18+** fatte in locale (al 01/12/2026 nessuna confermata) e controllare gli
    abbinamenti AniList dubbi (es. DEMON SLAVE, FOUR KNIGHTS OF THE APOCALYPSE → Stigmata).
 4. Dare il ruolo gestore all'account del negozio, impostare `EMAIL_NEGOZIO`, Resend, i segreti del Worker Starshop e
-   applicare tutte le migrazioni (0000-0009) al database remoto prima di avviare il Worker. Pubblicare **prima il Worker
+   applicare tutte le migrazioni (0000-0010) al database remoto prima di avviare il Worker. Pubblicare **prima il Worker
    `area51-starshop`** e poi il sito: il sito ha un collegamento (service binding) a quel Worker per il magazzino.
 
 ## Sito: decisioni prese
