@@ -153,6 +153,14 @@ export const movimenti = sqliteTable(
   (t) => [index('movimenti_articolo').on(t.articoloId, t.id), index('movimenti_data').on(t.creatoIl)],
 );
 
+/* Scelte del gestore che valgono per tutto il sito, una riga per scelta (es. "in_evidenza" = codice del prodotto
+   in evidenza nella home). */
+export const impostazioni = sqliteTable('impostazioni', {
+  chiave: text('chiave').primaryKey(),
+  valore: text('valore').notNull(),
+  aggiornataIl: text('aggiornata_il').notNull().default(adesso),
+});
+
 /* Richieste "Chiedicelo" dalla pagina /negozio. Le legge solo il gestore (fase 7). */
 export const STATI_RICHIESTA = ['nuova', 'in_lavorazione', 'evasa', 'non_disponibile'] as const;
 export const richieste = sqliteTable(

@@ -5,6 +5,7 @@
 import { count, eq, inArray } from 'drizzle-orm';
 import Base from '../layouts/Base.astro';
 import EventiGestore from '../components/isole/gestore/EventiGestore.tsx';
+import EvidenzaGestore from '../components/isole/gestore/EvidenzaGestore.tsx';
 import MagazzinoGestore from '../components/isole/gestore/MagazzinoGestore.tsx';
 import PrenotazioniGestore from '../components/isole/gestore/PrenotazioniGestore.tsx';
 import RichiesteGestore from '../components/isole/gestore/RichiesteGestore.tsx';
@@ -61,6 +62,8 @@ const generi = Object.entries(NOME_GENERE) as [string, string][];
         ))}
       </nav>
     </header>
+
+    <EvidenzaGestore client:load />
 
     <section class="riquadro pannello" id="prenotazioni">
       <h2 class="pesante">Prenotazioni</h2>

@@ -331,3 +331,26 @@ a.titolo:hover {
   list-style: decimal;
   color: var(--testo-tenue);
 }
+
+.evidenzaAttuale {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 0.4rem 0.8rem;
+  align-items: center;
+  padding: 0.8rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px dashed rgb(185 230 46 / 0.6);
+  background: var(--scheda);
+}
+.evidenzaAttuale > button {
+  grid-column: 2;
+  justify-self: start;
+}
+@media (min-width: 640px) {
+  .evidenzaAttuale {
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+  }
+  .evidenzaAttuale > button {
+    grid-column: auto;
+  }
+}

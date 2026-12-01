@@ -1,7 +1,7 @@
 /* Isola dell'area gestore: le prossime uscite. Per ognuna: mostrarla sul sito o no, l'ultimo giorno per prenotare
    e la categoria (per correggere gli errori di Starshop: una volta scelta, la sincronizzazione non la cambia più). */
 import { useEffect, useState } from 'react';
-import { chiamaGestore, dataBreve, euro } from '../../../lib/gestore-browser';
+import { chiamaGestore, dataBreve, euro, mettiInEvidenza } from '../../../lib/gestore-browser';
 import css from './Gestore.module.css';
 
 type Uscita = {
@@ -137,6 +137,23 @@ function RigaUscita({ uscita, aggiorna }: { uscita: Uscita; aggiorna: (u: Uscita
           {uscita.dataLimite && (
             <button type="button" className={css.togli} onClick={() => salva({ dataLimite: null })}>
               da confermare
+            </button>
+          )}
+          {uscita.visibile && (
+            <button
+              type="button"
+              className={css.togli}
+              onClick={() =>
+                mettiInEvidenza(codice).then(
+                  () => {
+                    setSalvato(true);
+                    setTimeout(() => setSalvato(false), 1500);
+                  },
+                  (e) => setErrore((e as Error).message),
+                )
+              }
+            >
+              metti in evidenza in home
             </button>
           )}
           {salvato && <span className={css.messaggio}>Salvato ✓</span>}

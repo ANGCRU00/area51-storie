@@ -1,15 +1,24 @@
 ---
 /* Apertura della home: titolo, tre riquadri informativi (stato del negozio in diretta, prossimo evento, ultimo arrivo),
-   pulsanti, e a destra il disco volante con il raggio che solleva la scheda in evidenza. */
+   pulsanti, e a destra il disco volante con il raggio che solleva la scheda in evidenza (scelta dal gestore o dal sito:
+   src/lib/prodotti/evidenza.ts). Senza nessun prodotto resta la foto del negozio, senza prezzo. */
 import StatoNegozio from '../isole/StatoNegozio.tsx';
 import RiquadroInfo from './RiquadroInfo.astro';
 import { partiData, type EventoConPosti } from '../../lib/eventi';
-import type { Prodotto } from '../../lib/prodotti';
+import {
+  euro,
+  NOME_CATEGORIA,
+  TESTO_DISPONIBILITA,
+  type InEvidenza,
+  type Prodotto,
+} from '../../lib/prodotti';
 interface Props {
   ultimo?: Prodotto;
   prossimoEvento?: EventoConPosti;
+  evidenza: InEvidenza | null;
 }
-const { ultimo, prossimoEvento: ev } = Astro.props;
+const { ultimo, prossimoEvento: ev, evidenza } = Astro.props;
+const scelto = evidenza?.prodotto;
 
 const quando = ev && partiData(ev.data);
 const evento =
@@ -66,25 +75,43 @@ const arrivo = ultimo
         <use href="#disco" />
       </svg>
       <div class="raggio" aria-hidden="true"></div>
-      <article class="evidenza">
-        <div class="foto">
-          <img
-            src="/img/angolo-manga.jpg"
-            alt="L'angolo manga della fumetteria Area 51"
-            width="640"
-            height="576"
-          />
-          <span class="pesante etichetta">IN EVIDENZA</span>
-        </div>
-        <div class="evidenza-testo">
-          <p class="categoria">Manga · Novità</p>
-          <h2 class="pesante">Orbita. Volume 01</h2>
-          <div class="evidenza-piede">
-            <span class="pesante prezzo">6,90 €</span>
-            <span class="stato">In negozio</span>
+      {scelto ? (
+        <a class="evidenza" href={'/prodotto/' + encodeURIComponent(scelto.codice)}>
+          <div class="foto copertina">
+            {scelto.copertina ? (
+              <img src={scelto.copertina} alt={'Copertina di ' + scelto.titolo} width="318" height="484" />
+            ) : (
+              <svg class="senza-copertina" aria-hidden="true">
+                <use href="#alieno" />
+              </svg>
+            )}
+            <span class="pesante etichetta">IN EVIDENZA</span>
           </div>
-        </div>
-      </article>
+          <div class="evidenza-testo">
+            {scelto.categoria && <p class="categoria">{NOME_CATEGORIA[scelto.categoria]}</p>}
+            <h2 class="pesante">{scelto.titolo}</h2>
+            <div class="evidenza-piede">
+              <span class="pesante prezzo">{euro(scelto.prezzo)}</span>
+              <span class="stato">{TESTO_DISPONIBILITA[scelto.disponibilita]}</span>
+            </div>
+          </div>
+        </a>
+      ) : (
+        <a class="evidenza" href="/catalogo">
+          <div class="foto">
+            <img
+              src="/img/angolo-manga.jpg"
+              alt="L'angolo manga della fumetteria Area 51"
+              width="640"
+              height="576"
+            />
+          </div>
+          <div class="evidenza-testo">
+            <p class="categoria">Area 51</p>
+            <h2 class="pesante">Le novità ti aspettano in negozio</h2>
+          </div>
+        </a>
+      )}
     </div>
   </div>
 </section>
@@ -285,6 +312,27 @@ const arrivo = ultimo
     height: 100%;
     object-fit: cover;
   }
+  /* le copertine non si tagliano: intere al centro, su fondo scuro */
+  .foto.copertina {
+    background: var(--scheda);
+  }
+  .foto.copertina img {
+    object-fit: contain;
+  }
+  .senza-copertina {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 5rem;
+    height: 5rem;
+  }
+  a.evidenza {
+    display: block;
+    transition: transform var(--transizione);
+  }
+  a.evidenza:hover {
+    transform: rotate(-1deg) translateY(-4px);
+  }
   .etichetta {
     position: absolute;
     top: 0.75rem;
@@ -309,6 +357,7 @@ const arrivo = ultimo
     font-size: 1.125rem;
     color: #fff;
     margin-top: 0.125rem;
+    overflow-wrap: anywhere;
   }
   .evidenza-piede {
     display: flex;

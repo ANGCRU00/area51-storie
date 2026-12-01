@@ -13,6 +13,14 @@ export {
 } from './catalogo';
 export { prodottoPerCodice, trovaProdotto, type SchedaProdotto } from './scheda';
 export { perLaHome } from './home';
+export {
+  codiceInEvidenza,
+  inEvidenzaPerLaHome,
+  prodottoSceltoDalGestore,
+  scegliInEvidenza,
+  togliInEvidenza,
+  type InEvidenza,
+} from './evidenza';
 export { filtriScelti, indirizzoConFiltri, vedeSoloAdulti, type FiltroScelto } from './indirizzi';
 export {
   dettagliDi,

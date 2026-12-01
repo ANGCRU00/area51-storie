@@ -7,11 +7,12 @@ import Novita from '../components/home/Novita.astro';
 import Club from '../components/home/Club.astro';
 import Eventi from '../components/home/Eventi.astro';
 import { prossimiEventi } from '../lib/eventi';
-import { perLaHome } from '../lib/prodotti';
+import { inEvidenzaPerLaHome, perLaHome } from '../lib/prodotti';
 import { impostaCachePaginaDinamica } from '../lib/cache';
 
 export const prerender = false;
 const [{ appena, prossime }, eventi] = await Promise.all([perLaHome(), prossimiEventi(3)]);
+const evidenza = await inEvidenzaPerLaHome(appena, prossime);
 impostaCachePaginaDinamica(Astro.response.headers);
 ---
 
@@ -19,7 +20,7 @@ impostaCachePaginaDinamica(Astro.response.headers);
   titolo="Area 51 Fumetteria | Manga, giochi, carte e collezionismo a Barletta"
   descrizione="Fumetteria Area 51 a Barletta: manga, fumetti, carte TCG, figure, Warhammer e tornei. Viale G. Falcone e P. Borsellino 35."
 >
-  <Apertura ultimo={appena[0]} prossimoEvento={eventi[0]} />
+  <Apertura ultimo={appena[0]} prossimoEvento={eventi[0]} evidenza={evidenza} />
   <Nastro />
   <Novita appena={appena} prossime={prossime} />
   <Club />

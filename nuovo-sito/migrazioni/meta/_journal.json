@@ -71,6 +71,13 @@
       "when": 1796134105041,
       "tag": "0009_magazzino_copie",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1796142231498,
+      "tag": "0010_impostazioni",
+      "breakpoints": true
     }
   ]
 }

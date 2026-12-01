@@ -30,3 +30,11 @@ export const dataBreve = (iso: string | null) =>
 
 export const euro = (prezzo: number | null) =>
   prezzo == null ? '' : prezzo.toFixed(2).replace('.', ',') + ' €';
+
+/** Evento della pagina: un prodotto è stato messo in evidenza nella home (lo ascolta il riquadro in cima). */
+export const EVENTO_EVIDENZA = 'area51:evidenza';
+
+export async function mettiInEvidenza(codice: string) {
+  await chiamaGestore('evidenza', 'POST', { codice });
+  window.dispatchEvent(new Event(EVENTO_EVIDENZA));
+}

@@ -2,7 +2,7 @@
    venduto, solo cerca) e si scansiona: la pistola scrive il codice e preme Invio. Le scansioni fatte di fila si
    mettono in coda e partono una alla volta. Sotto, l'elenco degli articoli con le copie. */
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
-import { chiamaGestore, dataBreve, euro } from '../../../lib/gestore-browser';
+import { chiamaGestore, dataBreve, euro, mettiInEvidenza } from '../../../lib/gestore-browser';
 import css from './Gestore.module.css';
 import mag from './Magazzino.module.css';
 
@@ -310,6 +310,20 @@ function SchedaArticolo({
           <button type="button" className={css.togli} onClick={() => setModifica(!modifica)}>
             Correggi titolo e prezzo
           </button>
+          {articolo.visibile && (
+            <button
+              type="button"
+              className={css.togli}
+              onClick={() =>
+                mettiInEvidenza(articolo.ean || articolo.codiceStarshop).then(
+                  () => setAvvisati('Ora è in evidenza nella home.'),
+                  (e) => setAvvisati((e as Error).message),
+                )
+              }
+            >
+              Metti in evidenza in home
+            </button>
+          )}
           {articolo.copie === 0 && (
             <button
               type="button"
