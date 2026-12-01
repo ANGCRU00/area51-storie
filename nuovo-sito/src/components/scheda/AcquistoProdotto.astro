@@ -19,6 +19,13 @@ const { prodotto: p, edizioni } = Astro.props;
 const inUscita = siPrenota(p);
 const chiedi = nonPrenotabile(p);
 const aScaffale = p.disponibilita === 'in_negozio' || p.disponibilita === 'appena_arrivato';
+const ULTIME_COPIE = 2;
+const ultimeCopie =
+  aScaffale && p.copie && p.copie <= ULTIME_COPIE
+    ? p.copie === 1
+      ? 'Ultima copia'
+      : `Ultime ${p.copie} copie`
+    : null;
 const ultimoGiorno = p.dataLimite
   ? `Prenota entro il ${dataLunga(p.dataLimite)}.`
   : 'Ultimo giorno per prenotare: da confermare.';
@@ -31,6 +38,7 @@ const QUANTITA = [1, 2, 3, 4, 5];
     <span class="disponibile">
       <span class:list={['spia', { verde: aScaffale, viola: inUscita }]} aria-hidden="true"></span>
       {TESTO_DISPONIBILITA[p.disponibilita]}
+      {ultimeCopie && <span class="ultime">{ultimeCopie}</span>}
     </span>
   </div>
   <p class="nota" id="stato-negozio" hidden></p>
@@ -143,11 +151,21 @@ const QUANTITA = [1, 2, 3, 4, 5];
   }
   .disponibile {
     display: inline-flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 0.5rem;
     font-weight: 700;
     font-size: 0.875rem;
     color: #fff;
+  }
+  .ultime {
+    padding: 0.15rem 0.6rem;
+    border-radius: var(--raggio-pillola);
+    background: #fb923c;
+    color: #000;
+    font-size: 0.75rem;
+    font-weight: 900;
+    transform: rotate(-2deg);
   }
   .spia {
     width: 0.6rem;

@@ -74,6 +74,8 @@ export type Prodotto = {
   categoria: Categoria | null;
   copertina: string | null;
   disponibilita: Disponibilita;
+  /** copie in negozio (solo articoli del magazzino) */
+  copie?: number;
   pagine: number | null;
   lingua: string | null;
   ristampa: boolean | null;

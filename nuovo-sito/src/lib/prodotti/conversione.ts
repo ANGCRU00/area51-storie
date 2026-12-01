@@ -72,6 +72,7 @@ export function daArticolo(articolo: Articolo): Prodotto {
     categoria,
     copertina: urlCopertina(articolo.copertina),
     disponibilita: disponibilitaArticolo(articolo),
+    copie: articolo.copie,
     pagine: articolo.pagine,
     lingua: articolo.lingua,
     ristampa: null,
