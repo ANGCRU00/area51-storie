@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "909c7d1e-66a3-4d0b-8557-9f8e5e4af71d",
+  "id": "66c18eb7-36b9-4180-83a3-8a96b7af9b5c",
   "prevId": "5aa9e62f-9096-480c-a6e5-acca4a9fed60",
   "tables": {
     "articoli": {
@@ -355,13 +355,6 @@
           "notNull": true,
           "autoincrement": false
         },
-        "linea": {
-          "name": "linea",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
         "gioco": {
           "name": "gioco",
           "type": "text",
@@ -462,12 +455,7 @@
       "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
-      "checkConstraints": {
-        "eventi_linea_valida": {
-          "name": "eventi_linea_valida",
-          "value": "\"eventi\".\"linea\" IN ('carte', 'serate', 'ruolo')"
-        }
-      }
+      "checkConstraints": {}
     },
     "iscrizioni": {
       "name": "iscrizioni",

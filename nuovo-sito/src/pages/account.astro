@@ -159,7 +159,7 @@ const SEZIONI = [
           <ul class="prenotazioni">
             {mieiEventi.map((e) => (
               <li class:list={['prenotazione', { annullata: e.passato }]}>
-                <a href={'/eventi?linea=' + e.linea + '#evento-' + e.id} class="pesante titolo">
+                <a href={'/eventi#evento-' + e.id} class="pesante titolo">
                   {e.titolo}
                 </a>
                 <span class="dettaglio">

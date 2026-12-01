@@ -334,15 +334,13 @@ export const serieSeguite = sqliteTable(
   (t) => [primaryKey({ columns: [t.utenteId, t.nome, t.editore] })],
 );
 
-/* Eventi e tornei del negozio: li crea il gestore. linea = famiglia della home (carte in tavola, serate di giochi da
-   tavolo, gioco di ruolo). quota: 0 = gratis, null = da definire. posti: null = senza limite. */
-export const LINEE_EVENTO = ['carte', 'serate', 'ruolo'] as const;
+/* Eventi e tornei del negozio (tutti legati ai giochi di carte): li crea il gestore.
+   quota: 0 = gratis, null = da definire. posti: null = senza limite. */
 export const eventi = sqliteTable(
   'eventi',
   {
     id: text('id').primaryKey().$defaultFn(idCasuale),
     titolo: text('titolo').notNull(),
-    linea: text('linea', { enum: LINEE_EVENTO }).notNull(),
     /** gioco o tema (Magic, Pokémon, D&D...), facoltativo */
     gioco: text('gioco'),
     /** torneo, draft, prerelease, serata, sessione... facoltativo */
@@ -358,10 +356,7 @@ export const eventi = sqliteTable(
     creatoIl: text('creato_il').notNull().default(adesso),
     aggiornatoIl: text('aggiornato_il').notNull().default(adesso),
   },
-  (t) => [
-    index('eventi_data').on(t.data),
-    check('eventi_linea_valida', sql`${t.linea} IN ('carte', 'serate', 'ruolo')`),
-  ],
+  (t) => [index('eventi_data').on(t.data)],
 );
 
 /* Iscrizioni agli eventi dei clienti con account (una per cliente ed evento; annullata = posto liberato). */

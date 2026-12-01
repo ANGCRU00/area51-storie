@@ -1,6 +1,6 @@
 /* Area gestore: eventi e tornei (crea, modifica, pubblica, elimina) e l'elenco degli iscritti di ciascuno. */
 import { and, asc, desc, eq, gte, lt } from 'drizzle-orm';
-import { db, eventi, iscrizioni, LINEE_EVENTO, utenti } from '../../db';
+import { db, eventi, iscrizioni, utenti } from '../../db';
 import { postiOccupati } from '../eventi';
 import { oggi } from '../prodotti';
 
@@ -27,7 +27,6 @@ export async function eventiPerIlGestore(filtro: FiltroEventi) {
 
 export type DatiEvento = {
   titolo: string;
-  linea: (typeof LINEE_EVENTO)[number];
   gioco: string | null;
   tipo: string | null;
   data: string;
@@ -53,12 +52,9 @@ export function datiEventoValidi(
   v: Record<string, unknown>,
 ): { ok: true; dati: DatiEvento } | { ok: false; errore: string } {
   const titolo = testo(v.titolo, 120);
-  const linea = testo(v.linea, 10);
   const data = testo(v.data, 10);
   const ora = testo(v.ora, 5);
   if (titolo.length < 3) return { ok: false, errore: 'Scrivi il titolo (almeno 3 caratteri).' };
-  if (!(LINEE_EVENTO as readonly string[]).includes(linea))
-    return { ok: false, errore: 'Scegli il tipo di evento.' };
   if (!dataVera(data)) return { ok: false, errore: 'Data non valida.' };
   if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(ora)) return { ok: false, errore: 'Ora non valida (es. 20:30).' };
 
@@ -73,7 +69,6 @@ export function datiEventoValidi(
     ok: true,
     dati: {
       titolo,
-      linea: linea as DatiEvento['linea'],
       gioco: facoltativo(v.gioco, 60),
       tipo: facoltativo(v.tipo, 60),
       data,

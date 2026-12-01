@@ -1,28 +1,21 @@
 ---
-/* Eventi e tornei: quelli pubblicati dal gestore e non ancora passati, filtrabili per famiglia (?linea=).
+/* Eventi e tornei (giochi di carte): quelli pubblicati dal gestore e non ancora passati.
    Iscrizione con l'account; lo stato "iscritto" lo aggiunge lo script dopo il caricamento, perché la pagina è
    uguale per tutti (cache). */
 import Base from '../layouts/Base.astro';
 import Percorso from '../components/comuni/Percorso.astro';
 import SchedaEvento from '../components/eventi/SchedaEvento.astro';
-import { DESCRIZIONE_LINEA, NOME_LINEA, prossimiEventi, type Linea } from '../lib/eventi';
+import { prossimiEventi } from '../lib/eventi';
 import { impostaCachePaginaDinamica } from '../lib/cache';
 
 export const prerender = false;
-const richiesta = Astro.url.searchParams.get('linea') ?? '';
-const linea = (Object.keys(NOME_LINEA) as Linea[]).find((l) => l === richiesta);
-const elenco = await prossimiEventi(linea);
+const elenco = await prossimiEventi();
 impostaCachePaginaDinamica(Astro.response.headers);
-
-const SCELTE: { valore: Linea | ''; testo: string }[] = [
-  { valore: '', testo: 'Tutti' },
-  ...(Object.keys(NOME_LINEA) as Linea[]).map((l) => ({ valore: l, testo: NOME_LINEA[l] })),
-];
 ---
 
 <Base
   titolo="Eventi e tornei · Area 51 Fumetteria Barletta"
-  descrizione="Tornei di carte, serate di giochi da tavolo e gioco di ruolo da Area 51 a Barletta."
+  descrizione="Tornei, draft e prerelease di giochi di carte da Area 51 a Barletta."
 >
   <div class="contenitore pagina">
     <Percorso voci={[{ testo: 'Eventi' }]} />
@@ -30,24 +23,10 @@ const SCELTE: { valore: Linea | ''; testo: string }[] = [
       <span class="bollino">Eventi</span>
       <h1 class="pesante">Eventi e tornei</h1>
       <p class="introduzione">
-        {linea
-          ? DESCRIZIONE_LINEA[linea] + '.'
-          : 'Tornei di carte, serate di giochi da tavolo e gioco di ruolo.'}{' '}
-        Ti iscrivi dal sito con il tuo account e paghi l'eventuale quota in negozio.
+        Tornei, draft e prerelease di giochi di carte. Ti iscrivi dal sito con il tuo account e paghi
+        l'eventuale quota in negozio.
       </p>
     </header>
-
-    <nav class="scelte" aria-label="Tipo di evento">
-      {SCELTE.map((s) => (
-        <a
-          href={s.valore ? '/eventi?linea=' + s.valore : '/eventi'}
-          class="scelta"
-          aria-current={(linea ?? '') === s.valore ? 'true' : undefined}
-        >
-          {s.testo}
-        </a>
-      ))}
-    </nav>
 
     {elenco.length ? (
       <ul class="lista">
@@ -179,28 +158,6 @@ const SCELTE: { valore: Linea | ''; testo: string }[] = [
     font-weight: 600;
     color: var(--testo-tenue);
     line-height: 1.6;
-  }
-  .scelte {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 1.5rem;
-  }
-  .scelta {
-    padding: 0.5rem 1rem;
-    border-radius: var(--raggio-pillola);
-    border: 1px solid var(--linea);
-    font-size: 0.85rem;
-    font-weight: 800;
-    color: #fff;
-  }
-  .scelta:hover {
-    border-color: var(--lime);
-  }
-  .scelta[aria-current='true'] {
-    background: var(--lime);
-    border-color: var(--lime);
-    color: #000;
   }
   .lista {
     display: grid;

@@ -7,7 +7,6 @@ import css from './Gestore.module.css';
 type Evento = {
   id: string;
   titolo: string;
-  linea: 'carte' | 'serate' | 'ruolo';
   gioco: string | null;
   tipo: string | null;
   data: string;
@@ -22,11 +21,6 @@ type Evento = {
 };
 type Iscritto = { id: string; nome: string; email: string; telefono: string | null; creataIl: string };
 
-const LINEE = [
-  { valore: 'carte', testo: 'Carte in tavola (tornei, draft, prerelease)' },
-  { valore: 'serate', testo: 'Una sera, mille mondi (giochi da tavolo)' },
-  { valore: 'ruolo', testo: 'Il party è qui (gioco di ruolo)' },
-];
 const FILTRI = [
   { valore: 'prossimi', testo: 'Prossimi' },
   { valore: 'passati', testo: 'Passati' },
@@ -45,7 +39,6 @@ function ModuloEvento({ evento, chiudi }: { evento: Evento | null; chiudi: (salv
     const corpo = {
       ...(evento ? { id: evento.id } : {}),
       titolo: valore(dati, 'titolo'),
-      linea: valore(dati, 'linea'),
       gioco: valore(dati, 'gioco'),
       tipo: valore(dati, 'tipo'),
       data: valore(dati, 'data'),
@@ -75,16 +68,6 @@ function ModuloEvento({ evento, chiudi }: { evento: Evento | null; chiudi: (salv
         <label className={css.campo}>
           Titolo
           <input name="titolo" defaultValue={evento?.titolo} maxLength={120} required />
-        </label>
-        <label className={css.campo}>
-          Tipo di evento
-          <select name="linea" defaultValue={evento?.linea ?? 'carte'}>
-            {LINEE.map((l) => (
-              <option key={l.valore} value={l.valore}>
-                {l.testo}
-              </option>
-            ))}
-          </select>
         </label>
         <label className={css.campo}>
           Gioco (facoltativo)

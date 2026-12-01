@@ -11,7 +11,7 @@ import { perLaHome } from '../lib/prodotti';
 import { impostaCachePaginaDinamica } from '../lib/cache';
 
 export const prerender = false;
-const [{ appena, prossime }, eventi] = await Promise.all([perLaHome(), prossimiEventi(undefined, 3)]);
+const [{ appena, prossime }, eventi] = await Promise.all([perLaHome(), prossimiEventi(3)]);
 impostaCachePaginaDinamica(Astro.response.headers);
 ---
 

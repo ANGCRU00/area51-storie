@@ -1,22 +1,10 @@
 /* Eventi e tornei: quelli pubblicati e non ancora passati si vedono sul sito; i clienti con account si iscrivono
    (uno per cliente ed evento, solo se ci sono posti). I posti occupati si contano dalle iscrizioni attive. */
 import { and, asc, count, desc, eq, gte, sql } from 'drizzle-orm';
-import { db, eventi, iscrizioni, LINEE_EVENTO, type Evento } from '../db';
+import { db, eventi, iscrizioni, type Evento } from '../db';
 import type { UtenteConnesso } from './accesso';
 import { avvisaNegozio, componiEmail, inviaEmail } from './email';
 import { dataLunga, oggi } from './prodotti';
-
-export type Linea = (typeof LINEE_EVENTO)[number];
-export const NOME_LINEA: Record<Linea, string> = {
-  carte: 'Carte in tavola',
-  serate: 'Una sera, mille mondi',
-  ruolo: 'Il party è qui',
-};
-export const DESCRIZIONE_LINEA: Record<Linea, string> = {
-  carte: 'Tornei, draft e prerelease di Magic, Pokémon, Riftbound e altri giochi di carte',
-  serate: 'Serate di giochi da tavolo',
-  ruolo: 'Sessioni di gioco di ruolo',
-};
 
 export type EventoConPosti = Evento & { occupati: number };
 
@@ -29,13 +17,11 @@ const occupati = postiOccupati;
 export const postiRimasti = (e: EventoConPosti) =>
   e.posti == null ? null : Math.max(0, e.posti - e.occupati);
 
-export async function prossimiEventi(linea?: Linea, limite = 60): Promise<EventoConPosti[]> {
+export async function prossimiEventi(limite = 60): Promise<EventoConPosti[]> {
   return db()
     .select({ evento: eventi, occupati })
     .from(eventi)
-    .where(
-      and(eq(eventi.pubblicato, true), gte(eventi.data, oggi()), linea ? eq(eventi.linea, linea) : undefined),
-    )
+    .where(and(eq(eventi.pubblicato, true), gte(eventi.data, oggi())))
     .orderBy(asc(eventi.data), asc(eventi.ora))
     .limit(limite)
     .then((righe) => righe.map((r) => ({ ...r.evento, occupati: Number(r.occupati) })));
@@ -157,5 +143,5 @@ export const testoQuota = (quota: number | null) =>
       ? 'Gratis'
       : 'Quota ' + quota.toFixed(2).replace('.', ',') + ' €';
 
-export const etichettaEvento = (e: Pick<Evento, 'gioco' | 'tipo' | 'linea'>) =>
-  [e.gioco, e.tipo].filter(Boolean).join(' · ') || NOME_LINEA[e.linea];
+export const etichettaEvento = (e: Pick<Evento, 'gioco' | 'tipo'>) =>
+  [e.gioco, e.tipo].filter(Boolean).join(' · ') || 'Evento';

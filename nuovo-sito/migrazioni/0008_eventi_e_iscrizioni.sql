@@ -1,7 +1,6 @@
 CREATE TABLE `eventi` (
 	`id` text PRIMARY KEY NOT NULL,
 	`titolo` text NOT NULL,
-	`linea` text NOT NULL,
 	`gioco` text,
 	`tipo` text,
 	`data` text NOT NULL,
@@ -13,8 +12,7 @@ CREATE TABLE `eventi` (
 	`descrizione` text,
 	`pubblicato` integer DEFAULT false NOT NULL,
 	`creato_il` text DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')) NOT NULL,
-	`aggiornato_il` text DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')) NOT NULL,
-	CONSTRAINT "eventi_linea_valida" CHECK("eventi"."linea" IN ('carte', 'serate', 'ruolo'))
+	`aggiornato_il` text DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')) NOT NULL
 );
 --> statement-breakpoint
 CREATE INDEX `eventi_data` ON `eventi` (`data`);--> statement-breakpoint
