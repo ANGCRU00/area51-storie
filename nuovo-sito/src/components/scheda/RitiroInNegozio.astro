@@ -1,22 +1,19 @@
 ---
-/* Come funziona il ritiro, sotto la scheda di ogni prodotto. (La sezione "Trama" è stata tolta per la versione 1.0,
-   decisione di Angelo: non c'è ancora una fonte di trame utilizzabile.) */
+/* Come funziona il ritiro: riquadro piccolo sotto la copertina della scheda prodotto. (La sezione "Trama" è stata
+   tolta per la versione 1.0, decisione di Angelo: non c'è ancora una fonte di trame utilizzabile.) */
 ---
 
-<aside class="riquadro ritiro">
+<aside class="ritiro">
   <h2 class="pesante">Ritiro in negozio</h2>
   <ul>
     <li>
-      <b class="pesante">Ritiri tu</b>
-      <span>Viale G. Falcone e P. Borsellino, 35, Barletta</span>
+      <b>Ritiri tu</b> in Viale G. Falcone e P. Borsellino, 35, Barletta
     </li>
     <li>
-      <b class="pesante">Paghi al ritiro</b>
-      <span>Anche con Carta della Cultura e Carta del Merito</span>
+      <b>Paghi al ritiro</b>, anche con Carta della Cultura e Carta del Merito
     </li>
     <li>
-      <b class="pesante">Nessuna spedizione</b>
-      <span>Negli orari di apertura del negozio</span>
+      <b>Nessuna spedizione</b>
     </li>
   </ul>
   <a class="collegamento" href="/negozio">
@@ -26,40 +23,36 @@
 
 <style>
   .ritiro {
-    margin-top: 3rem;
+    display: grid;
+    gap: 0.6rem;
+    max-width: 300px;
+    margin-inline: auto;
+    padding: 0.9rem 1rem;
+    border-radius: var(--raggio);
+    border: 1px solid var(--linea);
+    background: rgb(13 7 36 / 0.85);
   }
   h2 {
-    font-size: 1.25rem;
+    font-size: 0.95rem;
     color: #fff;
-    margin-bottom: 0.75rem;
   }
   ul {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.75rem 1.5rem;
-    margin-bottom: 1rem;
-  }
-  @media (min-width: 768px) {
-    ul {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
+    gap: 0.4rem;
   }
   li {
-    display: grid;
-    gap: 0.15rem;
-    align-content: start;
-    font-size: 0.85rem;
+    font-size: 0.8rem;
+    line-height: 1.4;
     color: var(--testo-tenue);
     font-weight: 600;
   }
   b {
     color: #fff;
-    font-size: 0.95rem;
   }
   .collegamento {
     color: var(--lime);
     font-weight: 700;
-    font-size: 0.875rem;
+    font-size: 0.8rem;
   }
   .collegamento:hover {
     text-decoration: underline;
