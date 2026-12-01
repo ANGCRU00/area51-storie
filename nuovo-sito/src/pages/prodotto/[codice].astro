@@ -9,7 +9,7 @@ import CopertinaProdotto from '../../components/scheda/CopertinaProdotto.astro';
 import DettagliProdotto from '../../components/scheda/DettagliProdotto.astro';
 import IntestazioneProdotto from '../../components/scheda/IntestazioneProdotto.astro';
 import SezioneProdotti from '../../components/scheda/SezioneProdotti.astro';
-import TramaERitiro from '../../components/scheda/TramaERitiro.astro';
+import RitiroInNegozio from '../../components/scheda/RitiroInNegozio.astro';
 import { impostaCachePaginaDinamica } from '../../lib/cache';
 import {
   COOKIE_ETA_CONFERMATA,
@@ -48,7 +48,7 @@ const descrizione =
       </div>
     </section>
 
-    <TramaERitiro prodotto={prodotto} />
+    <RitiroInNegozio />
     <SezioneProdotti titolo="Tutti i volumi della serie" prodotti={altri} />
     <SezioneProdotti titolo="Ti potrebbe piacere" prodotti={simili} />
   </div>
