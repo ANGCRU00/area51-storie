@@ -1,5 +1,5 @@
 import { and, asc, eq, gte, like, or, sql, type SQL } from 'drizzle-orm';
-import { articoli, db, uscite } from '../../db';
+import { articoli, db, uscitaSulSito, uscite } from '../../db';
 import { daArticolo, daUscita } from './conversione';
 import { oggi } from './formati';
 import { conGenereEEta, leggiSchedeSerie } from './genere-eta';
@@ -33,7 +33,7 @@ export async function prodottoPerCodice(codice: string): Promise<Prodotto | null
     .from(uscite)
     .where(
       and(
-        eq(uscite.visibile, true),
+        uscitaSulSito(),
         or(eq(uscite.ean, codice), eq(uscite.riferimentoEsterno, codice), eq(uscite.id, codice)),
       ),
     )
@@ -51,7 +51,7 @@ async function stessoCodiceSerie(codiceSerie: string): Promise<Prodotto[]> {
     db()
       .select()
       .from(uscite)
-      .where(and(eq(uscite.visibile, true), eq(uscite.codicePadre, codiceSerie)))
+      .where(and(uscitaSulSito(), eq(uscite.codicePadre, codiceSerie)))
       .limit(40),
   ]);
   return [...delMagazzino.map(daArticolo), ...delleUscite.map(daUscita)];
@@ -62,7 +62,7 @@ async function stessoNomeSerie(nomeSerie: string): Promise<Prodotto[]> {
   const righe = await db()
     .select()
     .from(uscite)
-    .where(and(eq(uscite.visibile, true), like(uscite.titolo, nomeSerie.replace(/[%_]/g, '') + '%')))
+    .where(and(uscitaSulSito(), like(uscite.titolo, nomeSerie.replace(/[%_]/g, '') + '%')))
     .limit(40);
   return righe.map(daUscita).filter((p) => p.serie === nomeSerie);
 }
@@ -70,7 +70,7 @@ async function stessoNomeSerie(nomeSerie: string): Promise<Prodotto[]> {
 async function stessoEditoreAltreSerie(prodotto: Prodotto): Promise<Prodotto[]> {
   if (!prodotto.editore) return [];
   const condizioni: SQL[] = [
-    eq(uscite.visibile, true),
+    uscitaSulSito(),
     eq(uscite.editore, prodotto.editore),
     sql`${uscite.copertina} <> ''`,
     gte(uscite.dataUscita, oggi()),

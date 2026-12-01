@@ -7,6 +7,8 @@ import { check, index, integer, primaryKey, real, sqliteTable, text } from 'driz
 const adesso = sql`(strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))`;
 const idCasuale = () => crypto.randomUUID();
 
+export const STATI_DISTRIBUTORE = ['ordinabile', 'non_ordinabile', 'esaurito', 'ritirato'] as const;
+
 /* Prossime uscite da prenotare. Da Starshop (sincronizzazione notturna, fase 6) o inserite a mano dal gestore.
    `visibile` e `data_limite` li decide il gestore: la sincronizzazione non li tocca. */
 export const uscite = sqliteTable(
@@ -38,6 +40,11 @@ export const uscite = sqliteTable(
     /** chiave del file in R2 (es. "copertine/00001DCNE0075.jpg"); '' = nessuna copertina disponibile; null = da scaricare */
     copertina: text('copertina'),
     categoria: text('categoria', { enum: ['manga', 'fumetti', 'tcg', 'giochi'] }),
+    /** cosa dice Starshop (lo scrive la sincronizzazione notturna; null = non si sa, per esempio uscite a mano):
+        ordinabile; non_ordinabile (ordinabileDaB2b falso: promozioni, omaggi, TCG a quote); esaurito (isEsaurito);
+        ritirato (pubblicatoB2b falso: tolto dal portale, non si mostra sul sito). Si prenota solo con
+        ordinabile o null: vedi src/lib/prodotti/conversione.ts */
+    statoDistributore: text('stato_distributore', { enum: STATI_DISTRIBUTORE }),
     fonte: text('fonte', { enum: ['starshop', 'manuale'] })
       .notNull()
       .default('manuale'),
@@ -54,8 +61,16 @@ export const uscite = sqliteTable(
       'uscite_categoria_valida',
       sql`${t.categoria} IS NULL OR ${t.categoria} IN ('manga', 'fumetti', 'tcg', 'giochi')`,
     ),
+    check(
+      'uscite_stato_distributore_valido',
+      sql`${t.statoDistributore} IS NULL OR ${t.statoDistributore} IN ('ordinabile', 'non_ordinabile', 'esaurito', 'ritirato')`,
+    ),
   ],
 );
+
+/** Condizione per le uscite da mostrare sul sito: visibili per il gestore e non ritirate da Starshop. */
+export const uscitaSulSito = () =>
+  sql`(${uscite.visibile} = 1 AND coalesce(${uscite.statoDistributore}, '') <> 'ritirato')`;
 
 /* Magazzino: articoli scansionati dal gestore (pistola barcode) e letti da Starshop, o creati a mano.
    Stati al posto delle quantità: annunciato → appena_arrivato → disponibile → esaurito; da_verificare se non confermato. */

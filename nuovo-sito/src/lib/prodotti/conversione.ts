@@ -76,8 +76,14 @@ export function daArticolo(articolo: Articolo): Prodotto {
   };
 }
 
-export function daUscita(uscita: Uscita): Prodotto {
+function disponibilitaUscita(uscita: Uscita): Disponibilita {
+  if (uscita.statoDistributore === 'esaurito') return 'esaurito_distributore';
+  if (uscita.statoDistributore === 'non_ordinabile') return 'non_ordinabile';
   const giaUscita = !!uscita.dataUscita && uscita.dataUscita <= oggi();
+  return giaUscita ? 'uscito' : 'preordine';
+}
+
+export function daUscita(uscita: Uscita): Prodotto {
   return {
     codice: uscita.ean || uscita.riferimentoEsterno || uscita.id,
     tipo: 'uscita',
@@ -94,7 +100,7 @@ export function daUscita(uscita: Uscita): Prodotto {
     dataLimite: uscita.dataLimite,
     categoria: uscita.categoria,
     copertina: urlCopertina(uscita.copertina),
-    disponibilita: giaUscita ? 'uscito' : 'preordine',
+    disponibilita: disponibilitaUscita(uscita),
     pagine: uscita.pagine,
     lingua: uscita.lingua,
     ristampa: uscita.ristampa,

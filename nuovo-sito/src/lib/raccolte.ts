@@ -1,7 +1,7 @@
 /* Preferiti e serie seguite dei clienti con account. Il browser tiene una copia sul dispositivo (lib/negozio.ts):
    al primo accesso da un dispositivo le due liste si uniscono, poi comanda quella salvata qui. */
 import { and, asc, eq, gt, inArray, like } from 'drizzle-orm';
-import { db, preferiti, serieSeguite, uscite } from '../db';
+import { db, preferiti, serieSeguite, uscitaSulSito, uscite } from '../db';
 import { oggi } from './prodotti';
 
 export const MASSIMO_PREFERITI = 200;
@@ -149,7 +149,7 @@ export async function togliSerie(utenteId: string, serie: SerieSalvata) {
 
 /* ---------- prossime uscite delle serie seguite ---------- */
 
-const uscitaFutura = () => and(eq(uscite.visibile, true), gt(uscite.dataUscita, oggi()));
+const uscitaFutura = () => and(uscitaSulSito(), gt(uscite.dataUscita, oggi()));
 const comeProssima = (u: typeof uscite.$inferSelect): ProssimaUscita => ({
   titolo: u.titolo,
   data: u.dataUscita ?? '',

@@ -1,12 +1,19 @@
 ---
-import { eLibro, NOME_CATEGORIA, siPrenota, TESTO_DISPONIBILITA, type Prodotto } from '../../lib/prodotti';
+import {
+  eLibro,
+  inGrigio,
+  NOME_CATEGORIA,
+  siPrenota,
+  TESTO_DISPONIBILITA,
+  type Prodotto,
+} from '../../lib/prodotti';
 
 interface Props {
   prodotto: Prodotto;
 }
 const { prodotto: p } = Astro.props;
 
-const nonDisponibile = p.disponibilita === 'esaurito' || p.disponibilita === 'uscito';
+const nonDisponibile = inGrigio(p);
 const edizioneSpeciale = p.edizione && p.edizione !== 'Standard';
 const titoloInteroDaMostrare = p.serie !== p.titolo && !p.volume;
 ---

@@ -1,5 +1,13 @@
 ---
-import { dataLunga, euro, siPrenota, TESTO_DISPONIBILITA, type Prodotto } from '../../lib/prodotti';
+import {
+  dataLunga,
+  euro,
+  indirizzoChiedicelo,
+  nonPrenotabile,
+  siPrenota,
+  TESTO_DISPONIBILITA,
+  type Prodotto,
+} from '../../lib/prodotti';
 
 interface Props {
   prodotto: Prodotto;
@@ -9,6 +17,7 @@ interface Props {
 const { prodotto: p, edizioni } = Astro.props;
 
 const inUscita = siPrenota(p);
+const chiedi = nonPrenotabile(p);
 const aScaffale = p.disponibilita === 'in_negozio' || p.disponibilita === 'appena_arrivato';
 const ultimoGiorno = p.dataLimite
   ? `Prenota entro il ${dataLunga(p.dataLimite)}.`
@@ -34,7 +43,18 @@ const QUANTITA = [1, 2, 3, 4, 5];
   {p.disponibilita === 'esaurito' && (
     <p class="nota">Al momento è esaurito: prenotalo e verifichiamo se possiamo riordinarlo.</p>
   )}
-  <p class="nota">La prenotazione vale quando la confermiamo per email o telefono.</p>
+  {p.disponibilita === 'non_ordinabile' && (
+    <p class="nota">
+      Il distributore non lo vende singolarmente (per esempio è legato a una promozione dell'editore o arriva
+      in quantità limitate): non si prenota dal sito. Chiedici in negozio se possiamo averlo.
+    </p>
+  )}
+  {p.disponibilita === 'esaurito_distributore' && (
+    <p class="nota">
+      È esaurito presso il distributore: non si prenota dal sito. Chiedici se possiamo trovarlo.
+    </p>
+  )}
+  {!chiedi && <p class="nota">La prenotazione vale quando la confermiamo per email o telefono.</p>}
 
   {edizioni.length > 1 && (
     <div>
@@ -57,22 +77,37 @@ const QUANTITA = [1, 2, 3, 4, 5];
     </div>
   )}
 
-  <div class="bottoni">
-    <label class="quantita">
-      <span class="solo-lettori">Copie</span>
-      <select id="quantita">
-        {QUANTITA.map((n) => (
-          <option value={n}>{n}</option>
-        ))}
-      </select>
-    </label>
-    <button type="button" class="pulsante pulsante-viola" data-prenota={p.codice} data-quantita-da="quantita">
-      Prenota
-    </button>
-  </div>
-  <p class="nota">
-    Cerchi un'altra edizione o un altro prodotto? <a href="/negozio#chiedicelo">Chiedicelo</a>.
-  </p>
+  {chiedi ? (
+    <div class="bottoni">
+      <a class="pulsante pulsante-viola" href={indirizzoChiedicelo(p)}>
+        Chiedicelo
+      </a>
+    </div>
+  ) : (
+    <div class="bottoni">
+      <label class="quantita">
+        <span class="solo-lettori">Copie</span>
+        <select id="quantita">
+          {QUANTITA.map((n) => (
+            <option value={n}>{n}</option>
+          ))}
+        </select>
+      </label>
+      <button
+        type="button"
+        class="pulsante pulsante-viola"
+        data-prenota={p.codice}
+        data-quantita-da="quantita"
+      >
+        Prenota
+      </button>
+    </div>
+  )}
+  {!chiedi && (
+    <p class="nota">
+      Cerchi un'altra edizione o un altro prodotto? <a href="/negozio#chiedicelo">Chiedicelo</a>.
+    </p>
+  )}
 </div>
 
 <script>

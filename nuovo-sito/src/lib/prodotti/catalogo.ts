@@ -1,6 +1,6 @@
 /* Catalogo: articoli visibili del magazzino + uscite visibili (decisione di Angelo: niente cataloghi editori né dati presunti). */
 import { and, asc, eq, gte, inArray, like, or, sql, type Column, type SQL } from 'drizzle-orm';
-import { articoli, db, uscite } from '../../db';
+import { articoli, db, uscitaSulSito, uscite } from '../../db';
 import { daArticolo, daUscita } from './conversione';
 import { giorniFa } from './formati';
 import { conGenereEEta, leggiSchedeSerie } from './genere-eta';
@@ -79,7 +79,7 @@ async function leggiUscite(filtri: Filtri): Promise<Prodotto[]> {
   if (!categorie.length) return [];
 
   const condizioni: SQL[] = [
-    eq(uscite.visibile, true),
+    uscitaSulSito(),
     gte(uscite.dataUscita, giorniFa(GIORNI_IN_CUI_UNA_USCITA_RESTA_VISIBILE)),
     inArray(uscite.categoria, categorie),
   ];

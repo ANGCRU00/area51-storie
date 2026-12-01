@@ -1,7 +1,15 @@
 ---
 /* Scheda di un prodotto negli elenchi (catalogo, uscite, altri volumi). HTML fisso: il pulsante "Prenota"
    lo gestisce lo script di AzioniPrenota.astro (uno per pagina), tramite gli attributi data-*. */
-import { TESTO_DISPONIBILITA, euro, quandoEsce, type Prodotto } from '../../lib/prodotti';
+import {
+  TESTO_DISPONIBILITA,
+  euro,
+  inGrigio,
+  indirizzoChiedicelo,
+  nonPrenotabile,
+  quandoEsce,
+  type Prodotto,
+} from '../../lib/prodotti';
 interface Props {
   p: Prodotto;
   i?: number;
@@ -13,12 +21,15 @@ const etichetta =
     ? 'PREORDINE'
     : p.disponibilita === 'appena_arrivato'
       ? 'NOVITÀ'
-      : p.disponibilita === 'esaurito'
+      : p.disponibilita === 'esaurito' || p.disponibilita === 'esaurito_distributore'
         ? 'ESAURITO'
-        : p.disponibilita === 'uscito'
-          ? 'USCITO'
-          : 'IN NEGOZIO';
+        : p.disponibilita === 'non_ordinabile'
+          ? 'NON ORDINABILE'
+          : p.disponibilita === 'uscito'
+            ? 'USCITO'
+            : 'IN NEGOZIO';
 const prenota = p.disponibilita === 'preordine';
+const chiedi = nonPrenotabile(p);
 // colore del riquadro senza copertina, sempre lo stesso per lo stesso titolo
 const COL = [
   ['#22D3EE', '#5B21B6'],
@@ -52,14 +63,7 @@ const c = COL[[...p.codice].reduce((s, ch) => s + ch.charCodeAt(0), 0) % COL.len
       ) : (
         <span class="pesante senza">{p.titolo}</span>
       )}
-      <span
-        class:list={[
-          'pesante etichetta',
-          { viola: prenota, grigia: p.disponibilita === 'esaurito' || p.disponibilita === 'uscito' },
-        ]}
-      >
-        {etichetta}
-      </span>
+      <span class:list={['pesante etichetta', { viola: prenota, grigia: inGrigio(p) }]}>{etichetta}</span>
       {p.perAdulti && (
         <span class="pesante bollino18" title="Contenuti per adulti">
           18+
@@ -74,9 +78,15 @@ const c = COL[[...p.codice].reduce((s, ch) => s + ch.charCodeAt(0), 0) % COL.len
   </a>
   <div class="piede">
     <span class="pesante prezzo">{euro(p.prezzo)}</span>
-    <button type="button" class="pesante azione" data-prenota={p.codice}>
-      Prenota
-    </button>
+    {chiedi ? (
+      <a class="pesante azione" href={indirizzoChiedicelo(p)}>
+        Chiedi
+      </a>
+    ) : (
+      <button type="button" class="pesante azione" data-prenota={p.codice}>
+        Prenota
+      </button>
+    )}
   </div>
 </article>
 

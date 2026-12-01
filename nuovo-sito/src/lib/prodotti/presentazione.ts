@@ -16,6 +16,17 @@ export const repartoDi = (prodotto: Prodotto): Reparto =>
 
 export const siPrenota = (prodotto: Prodotto) => prodotto.disponibilita === 'preordine';
 
+/** Il distributore non lo vende più o non lo vende da solo: niente pulsante Prenota, si rimanda a Chiedicelo. */
+export const nonPrenotabile = (prodotto: Prodotto) =>
+  prodotto.disponibilita === 'non_ordinabile' || prodotto.disponibilita === 'esaurito_distributore';
+
+/** Prodotti mostrati in grigio (non si comprano subito). */
+export const inGrigio = (prodotto: Prodotto) =>
+  prodotto.disponibilita === 'esaurito' || prodotto.disponibilita === 'uscito' || nonPrenotabile(prodotto);
+
+export const indirizzoChiedicelo = (prodotto: Prodotto) =>
+  '/negozio?cosa=' + encodeURIComponent(prodotto.titolo) + '#chiedicelo';
+
 export const eLibro = (prodotto: Prodotto) =>
   prodotto.categoria === 'manga' || prodotto.categoria === 'fumetti';
 

@@ -11,6 +11,7 @@ type Uscita = {
   dataUscita: string | null;
   dataLimite: string | null;
   visibile: boolean;
+  statoDistributore: 'ordinabile' | 'non_ordinabile' | 'esaurito' | 'ritirato' | null;
   prezzo: number | null;
   ean: string | null;
   riferimentoEsterno: string | null;
@@ -23,6 +24,13 @@ const FILTRI = [
   { valore: 'tutte', testo: 'Tutte' },
 ];
 const PER_PAGINA = 50;
+
+/** Avvisi su ciò che dice Starshop: questi titoli sul sito non si prenotano (o non si vedono, se ritirati). */
+const AVVISO_DISTRIBUTORE: Record<string, string> = {
+  non_ordinabile: 'Starshop: non ordinabile (promozione, omaggio o quote): sul sito niente Prenota',
+  esaurito: 'Starshop: esaurito: sul sito niente Prenota',
+  ritirato: 'Starshop: tolto dal portale: non si vede sul sito',
+};
 
 function RigaUscita({ uscita, aggiorna }: { uscita: Uscita; aggiorna: (u: Uscita) => void }) {
   const [errore, setErrore] = useState('');
@@ -73,6 +81,9 @@ function RigaUscita({ uscita, aggiorna }: { uscita: Uscita; aggiorna: (u: Uscita
             .filter(Boolean)
             .join(' · ')}
         </p>
+        {uscita.statoDistributore && AVVISO_DISTRIBUTORE[uscita.statoDistributore] && (
+          <p className={css.errore}>{AVVISO_DISTRIBUTORE[uscita.statoDistributore]}</p>
+        )}
         <div className={css.campi}>
           <label>
             <input

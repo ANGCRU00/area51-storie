@@ -32,7 +32,16 @@ export const NOME_GENERE: Record<string, string> = {
   azione: 'Azione',
 };
 
-export type Disponibilita = 'in_negozio' | 'appena_arrivato' | 'esaurito' | 'preordine' | 'uscito';
+export type Disponibilita =
+  | 'in_negozio'
+  | 'appena_arrivato'
+  | 'esaurito'
+  | 'preordine'
+  | 'uscito'
+  /** il distributore non lo vende (promozioni, omaggi, TCG a quote): non si prenota */
+  | 'non_ordinabile'
+  /** esaurito presso il distributore: non si prenota */
+  | 'esaurito_distributore';
 
 export const TESTO_DISPONIBILITA: Record<Disponibilita, string> = {
   in_negozio: 'Disponibile in negozio',
@@ -40,6 +49,8 @@ export const TESTO_DISPONIBILITA: Record<Disponibilita, string> = {
   esaurito: 'Esaurito, ordinabile',
   preordine: 'Prenotabile',
   uscito: 'Già uscito',
+  non_ordinabile: 'Non ordinabile dal distributore',
+  esaurito_distributore: 'Esaurito presso il distributore',
 };
 
 export const COOKIE_ETA_CONFERMATA = 'area51_adulti';

@@ -1,10 +1,10 @@
 /* Prenotazioni dei clienti con account: qualsiasi prodotto visibile sul sito (magazzino, prossime uscite, uscite
-   già uscite). Valgono quando il negozio le conferma: per ciò che non è a scaffale il negozio verifica se può averlo. */
+   già uscite), tranne quelli che Starshop non vende (non ordinabili o esauriti presso il distributore). Valgono quando il negozio le conferma: per ciò che non è a scaffale il negozio verifica se può averlo. */
 import { and, count, desc, eq, inArray } from 'drizzle-orm';
 import { db, prenotazioni, type Prenotazione } from '../db';
 import type { UtenteConnesso } from './accesso';
 import { avvisaNegozio, componiEmail, inviaEmail } from './email';
-import { dataLunga, prodottoPerCodice, type Prodotto } from './prodotti';
+import { dataLunga, nonPrenotabile, prodottoPerCodice, type Prodotto } from './prodotti';
 
 export const COPIE_MASSIME = 5;
 export const PRENOTAZIONI_APERTE_MASSIME = 30;
@@ -42,6 +42,9 @@ const RIGA_PER_EMAIL: Record<Prodotto['disponibilita'], (p: Prodotto) => string>
   appena_arrivato: () => 'Te lo mettiamo da parte.',
   uscito: () => 'È già uscito: verifichiamo se possiamo averlo e ti confermiamo.',
   esaurito: () => 'Ora è esaurito: verifichiamo se possiamo riordinarlo e ti confermiamo.',
+  // non si arriva qui: questi prodotti non si prenotano (controllo in prenota)
+  non_ordinabile: () => '',
+  esaurito_distributore: () => '',
 };
 
 export async function prenota(
@@ -61,6 +64,14 @@ export async function prenota(
       errore: 'Questo prodotto non è più sul sito: chiedicelo con il modulo "Non lo trovi?".',
       stato: 404,
     };
+  if (nonPrenotabile(prodotto)) {
+    return {
+      ok: false,
+      errore:
+        'Questo prodotto non si può ordinare dal distributore: chiedicelo con il modulo "Non lo trovi?".',
+      stato: 409,
+    };
+  }
   if (await prenotazioneAttiva(utente.id, codice)) {
     return { ok: false, errore: 'Hai già prenotato questo prodotto: lo trovi nel tuo account.', stato: 409 };
   }

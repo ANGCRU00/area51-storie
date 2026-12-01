@@ -31,6 +31,7 @@ export async function uscitePerIlGestore(filtro: FiltroUscite, cerca: string, pa
         dataUscita: uscite.dataUscita,
         dataLimite: uscite.dataLimite,
         visibile: uscite.visibile,
+        statoDistributore: uscite.statoDistributore,
         prezzo: uscite.prezzo,
         ean: uscite.ean,
         riferimentoEsterno: uscite.riferimentoEsterno,

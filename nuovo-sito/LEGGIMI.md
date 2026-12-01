@@ -64,6 +64,11 @@ Niente Tailwind: ogni componente ha il suo CSS. Analisi tecnica completa: vedi C
 - Colonne nuove di `uscite` (migrazione 0005): `ristampa` (ristampa o arretrato) e `origine` (paese dell'opera,
   dal tipo di fumetto). La scheda prodotto le mostra come "Tipo di uscita" e "Origine".
 - Serve il piano Workers a pagamento (tempo di CPU e numero di richieste per esecuzione).
+- **Stato presso il distributore** (colonna `stato_distributore`, migrazione 0006): `ordinabile`, `non_ordinabile`
+  (`ordinabileDaB2b` falso: promozioni, omaggi, TCG a quote), `esaurito` (`isEsaurito` = 1), `ritirato`
+  (`pubblicatoB2b` falso); null = non si sa. Lo scrive il Worker. Sul sito `non_ordinabile` ed `esaurito` non si
+  prenotano (al posto di "Prenota" c'è "Chiedi", e `/api/prenotazioni` rifiuta con 409); `ritirato` non si vede
+  (condizione comune `uscitaSulSito()` in `src/db/schema.ts`). L'API Starshop **non** dà una data limite per prenotare.
 
 ## Struttura
 

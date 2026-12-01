@@ -1,5 +1,5 @@
 import { and, asc, desc, eq, gte, inArray, lte, sql } from 'drizzle-orm';
-import { articoli, db, uscite } from '../../db';
+import { articoli, db, uscitaSulSito, uscite } from '../../db';
 import { daArticolo, daUscita } from './conversione';
 import { giorniFa, oggi } from './formati';
 import { conGenereEEta, leggiSchedeSerie } from './genere-eta';
@@ -24,7 +24,7 @@ async function uscitiNelMeseScorso(): Promise<Prodotto[]> {
     .from(uscite)
     .where(
       and(
-        eq(uscite.visibile, true),
+        uscitaSulSito(),
         lte(uscite.dataUscita, oggi()),
         gte(uscite.dataUscita, giorniFa(30)),
         conCopertina,
@@ -39,7 +39,7 @@ async function prossimeUscite(): Promise<Prodotto[]> {
   const righe = await db()
     .select()
     .from(uscite)
-    .where(and(eq(uscite.visibile, true), sql`${uscite.dataUscita} > ${oggi()}`, conCopertina))
+    .where(and(uscitaSulSito(), sql`${uscite.dataUscita} > ${oggi()}`, conCopertina))
     .orderBy(asc(uscite.dataUscita), asc(uscite.titolo))
     .limit(QUANTI);
   return righe.map(daUscita);
