@@ -37,20 +37,16 @@ type Riepilogo = {
   esauriti: number;
   oggi: { caricate: number; vendute: number };
 };
-type Azione = 'carico' | 'inventario' | 'vendita' | 'cerca';
+type Azione = 'carico' | 'vendita' | 'cerca';
 type Esito = { tipo: 'ok' | 'errore'; testo: string };
 
 const AZIONI: { valore: Azione; testo: string; spiega: string }[] = [
   {
     valore: 'carico',
     testo: 'È arrivato +1',
-    spiega: 'merce nuova dal fornitore: compare come "appena arrivato"',
+    spiega: 'una copia in più (merce dal fornitore o scaffale da contare): compare come "appena arrivato"',
   },
-  {
-    valore: 'inventario',
-    testo: 'Già in negozio +1',
-    spiega: 'merce già a scaffale, da contare la prima volta',
-  },
+
   {
     valore: 'vendita',
     testo: 'Venduto / tolgo −1',
@@ -74,7 +70,6 @@ const CATEGORIE = [
 ];
 const NOME_MOVIMENTO: Record<string, string> = {
   carico: 'arrivato',
-  inventario: 'già in negozio',
   vendita: 'venduto',
   rettifica: 'copie corrette',
 };

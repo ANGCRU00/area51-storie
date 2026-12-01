@@ -1,7 +1,7 @@
 /* /api/gestore/magazzino. Chi può usarla: SOLO il gestore (soloGestore).
    GET ?filtro=in-negozio|esauriti|nascosti|tutti&cerca=&pagina=: elenco e riepilogo. GET ?id=: scheda di un articolo
    (con prenotazioni in attesa e ultimi movimenti).
-   POST {codice, azione: carico|inventario|vendita|cerca, aMano?}: una scansione della pistola.
+   POST {codice, azione: carico|vendita|cerca, aMano?}: una scansione della pistola.
    PATCH {id, copie} corregge le copie; {id, annulla: true} annulla l'ultimo movimento;
    {id, visibile} mostra o toglie dal sito; {id, titolo, prezzo, categoria} corregge i dati.
    DELETE {id}: elimina un articolo senza copie. */

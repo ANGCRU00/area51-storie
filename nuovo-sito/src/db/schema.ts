@@ -134,7 +134,7 @@ export const articoli = sqliteTable(
 
 /* Ogni scansione del magazzino (e ogni correzione a mano): serve per annullare un errore e per vedere cosa è
    successo. copie_prima/stato_prima/arrivo_prima permettono di tornare esattamente a prima. */
-export const TIPI_MOVIMENTO = ['carico', 'inventario', 'vendita', 'rettifica'] as const;
+export const TIPI_MOVIMENTO = ['carico', 'vendita', 'rettifica'] as const;
 export const movimenti = sqliteTable(
   'movimenti',
   {

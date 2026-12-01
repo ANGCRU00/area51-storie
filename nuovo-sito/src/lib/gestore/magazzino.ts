@@ -1,5 +1,5 @@
 /* Area gestore: magazzino del negozio. Il gestore scansiona un codice con la pistola (o lo scrive) e sceglie cosa
-   succede: carico (merce arrivata), inventario (merce già a scaffale), vendita (una copia in meno), solo cerca.
+   succede: carico (merce arrivata, anche la prima volta che si conta lo scaffale), vendita (una copia in meno), solo cerca.
    Un codice sconosciuto si cerca tra le uscite, poi su Starshop (Worker privato), altrimenti si scrive a mano.
    Ogni cambio di copie lascia un movimento, così l'ultimo si può annullare. */
 import { and, asc, count, desc, eq, gt, inArray, like, or, sql, type SQL } from 'drizzle-orm';
@@ -17,7 +17,7 @@ import {
 import { categoriaDaStarshop, CATEGORIE, oggi, type Categoria } from '../prodotti';
 
 export type Azione = (typeof TIPI_MOVIMENTO)[number] | 'cerca';
-export const AZIONI_SCANSIONE = ['carico', 'inventario', 'vendita', 'cerca'] as const;
+export const AZIONI_SCANSIONE = ['carico', 'vendita', 'cerca'] as const;
 export const FILTRI_MAGAZZINO = ['in-negozio', 'esauriti', 'nascosti', 'tutti'] as const;
 export type FiltroMagazzino = (typeof FILTRI_MAGAZZINO)[number];
 export const COPIE_MASSIME = 9999;
@@ -249,7 +249,7 @@ export async function scansiona(
       return {
         ok: false,
         stato: 404,
-        errore: 'Non è in magazzino. Per aggiungerlo usa "È arrivato" o "Già in negozio".',
+        errore: 'Non è in magazzino. Per aggiungerlo usa "È arrivato".',
       };
     let dati = await datiDalleUscite(codice);
     provenienza = 'uscite';
@@ -396,7 +396,7 @@ export async function riepilogoMagazzino() {
     titoliInNegozio: negozio?.titoli ?? 0,
     copieInNegozio: Number(negozio?.copie ?? 0),
     esauriti: esauriti?.n ?? 0,
-    oggi: { caricate: oggiN('carico') + oggiN('inventario'), vendute: oggiN('vendita') },
+    oggi: { caricate: oggiN('carico'), vendute: oggiN('vendita') },
   };
 }
 

@@ -63,8 +63,8 @@ Niente Tailwind: ogni componente ha il suo CSS. Analisi tecnica completa: vedi C
 
 ## Magazzino (copie in negozio)
 
-Area gestore, sezione **Magazzino**: scegli cosa stai facendo (È arrivato +1, Già in negozio +1, Venduto / tolgo −1,
-Solo cerca) e spara il codice a barre con la pistola. Un codice nuovo prende i dati dalle uscite, poi da Starshop
+Area gestore, sezione **Magazzino**: scegli cosa stai facendo (È arrivato +1, anche per la prima conta dello
+scaffale; Venduto / tolgo −1; Solo cerca) e spara il codice a barre con la pistola. Un codice nuovo prende i dati dalle uscite, poi da Starshop
 (tramite il Worker `area51-starshop`, collegamento `STARSHOP` in `wrangler.jsonc`), altrimenti si scrive a mano.
 Ogni operazione si può annullare dalla scheda dell'articolo. Le copie restano giuste solo se anche le vendite in cassa
 vengono scansionate qui.
