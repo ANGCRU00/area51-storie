@@ -9,6 +9,7 @@ import RichiesteGestore from '../components/isole/gestore/RichiesteGestore.tsx';
 import SerieGestore from '../components/isole/gestore/SerieGestore.tsx';
 import UsciteGestore from '../components/isole/gestore/UsciteGestore.tsx';
 import { db, prenotazioni, richieste, serie } from '../db';
+import { quanteDaControllare } from '../lib/gestore/uscite';
 import { NOME_GENERE } from '../lib/prodotti';
 
 export const prerender = false;
@@ -17,19 +18,20 @@ if (!utente) return Astro.redirect('/accedi?torna=/gestore');
 if (utente.ruolo !== 'gestore') return Astro.rewrite('/404');
 Astro.response.headers.set('cache-control', 'private, no-store');
 
-const [[daConfermare], [nuoveRichieste], [serieConfermate]] = await Promise.all([
+const [[daConfermare], [nuoveRichieste], [serieConfermate], usciteDaControllare] = await Promise.all([
   db().select({ n: count() }).from(prenotazioni).where(eq(prenotazioni.stato, 'richiesta')),
   db()
     .select({ n: count() })
     .from(richieste)
     .where(inArray(richieste.stato, ['nuova'])),
   db().select({ n: count() }).from(serie).where(eq(serie.confermata, true)),
+  quanteDaControllare(),
 ]);
 
 const SEZIONI = [
   { id: 'prenotazioni', nome: 'Prenotazioni', numero: daConfermare?.n ?? 0, nota: 'da confermare' },
   { id: 'richieste', nome: 'Richieste', numero: nuoveRichieste?.n ?? 0, nota: 'nuove' },
-  { id: 'uscite', nome: 'Uscite' },
+  { id: 'uscite', nome: 'Uscite', numero: usciteDaControllare, nota: 'da controllare' },
   { id: 'serie', nome: 'Genere e 18+', numero: undefined, nota: `${serieConfermate?.n ?? 0} confermate` },
 ];
 const generi = Object.entries(NOME_GENERE) as [string, string][];

@@ -195,6 +195,12 @@ a.titolo:hover {
   color: #fff;
   color-scheme: dark;
 }
+.daControllare {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #fcd34d;
+  overflow-wrap: anywhere;
+}
 .fissata {
   font-size: 0.7rem;
   font-weight: 800;

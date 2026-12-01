@@ -10,6 +10,7 @@ type Uscita = {
   editore: string | null;
   categoria: string | null;
   categoriaFissata: boolean;
+  daControllare: 'fumetto_tra_giochi' | 'gioco_tra_fumetti' | null;
   dataUscita: string | null;
   dataLimite: string | null;
   visibile: boolean;
@@ -22,6 +23,7 @@ type Uscita = {
 
 const FILTRI = [
   { valore: 'prossime', testo: 'Prossime' },
+  { valore: 'da-controllare', testo: 'Da controllare' },
   { valore: 'nascoste', testo: 'Nascoste' },
   { valore: 'tutte', testo: 'Tutte' },
 ];
@@ -33,6 +35,13 @@ const CATEGORIE = [
   { valore: 'tcg', testo: 'TCG' },
   { valore: 'giochi', testo: 'Giochi' },
 ];
+
+/** Suggerimenti (non decisioni): la categoria di Starshop sembra sbagliata; si corregge con la tendina "Categoria". */
+const MOTIVO_DA_CONTROLLARE: Record<string, string> = {
+  fumetto_tra_giochi:
+    'Da controllare: sembra un fumetto ("Vol." nel titolo) ma Starshop lo mette tra i giochi',
+  gioco_tra_fumetti: 'Da controllare: sembra un gioco o un accessorio ma Starshop lo mette tra i fumetti',
+};
 
 type Modifica = { visibile?: boolean; dataLimite?: string | null; categoria?: string };
 
@@ -89,6 +98,9 @@ function RigaUscita({ uscita, aggiorna }: { uscita: Uscita; aggiorna: (u: Uscita
             .filter(Boolean)
             .join(' · ')}
         </p>
+        {uscita.daControllare && (
+          <p className={css.daControllare}>{MOTIVO_DA_CONTROLLARE[uscita.daControllare]}</p>
+        )}
         {uscita.statoDistributore && AVVISO_DISTRIBUTORE[uscita.statoDistributore] && (
           <p className={css.errore}>{AVVISO_DISTRIBUTORE[uscita.statoDistributore]}</p>
         )}

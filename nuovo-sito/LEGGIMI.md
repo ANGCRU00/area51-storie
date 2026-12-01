@@ -116,6 +116,11 @@ npx wrangler d1 execute area51 --remote --file importazione/serie.sql  # generi 
 npm run deploy                              # pubblica su https://area51.<account>.workers.dev
 ```
 
+Dopo la pubblicazione (vedi anche il PROMEMORIA in `CLAUDE.md`):
+- rispostare in Fumetti i tre volumi di REQUIEM CAVALIERE VAMPIRO (corretti solo nel database locale);
+- Area gestore → Uscite → "Da controllare": correggere le categorie segnalate;
+- rifare le conferme di Genere e 18+ fatte in locale.
+
 ## Regole
 
 - Credenziali (Starshop, email) solo nei segreti del Worker (`npx wrangler secret put NOME`), mai nel codice o nel repository.

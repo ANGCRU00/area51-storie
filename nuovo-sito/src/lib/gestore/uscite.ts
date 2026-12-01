@@ -1,17 +1,19 @@
 /* Area gestore: le prossime uscite (da Starshop o a mano). Il gestore decide se mostrarle sul sito e fino a
    quando si prenotano (data limite); la sincronizzazione notturna non tocca queste due scelte. */
-import { and, asc, count, eq, gte, like, or, type SQL } from 'drizzle-orm';
+import { and, asc, count, eq, gte, like, or, sql, type SQL } from 'drizzle-orm';
 import { db, uscite } from '../../db';
+import { motivoDaControllare } from './da-controllare';
 import { oggi } from '../prodotti';
 
 export const USCITE_PER_PAGINA = 50;
-export const FILTRI_USCITE = ['prossime', 'nascoste', 'tutte'] as const;
+export const FILTRI_USCITE = ['prossime', 'da-controllare', 'nascoste', 'tutte'] as const;
 export type FiltroUscite = (typeof FILTRI_USCITE)[number];
 
 function condizioni(filtro: FiltroUscite, cerca: string): SQL | undefined {
   const parti: (SQL | undefined)[] = [];
   if (filtro === 'prossime') parti.push(gte(uscite.dataUscita, oggi()));
   if (filtro === 'nascoste') parti.push(eq(uscite.visibile, false));
+  if (filtro === 'da-controllare') parti.push(sql`(${motivoDaControllare}) IS NOT NULL`);
   for (const parola of cerca.split(/\s+/).filter(Boolean).slice(0, 5)) {
     const testo = `%${parola.replace(/[%_]/g, '')}%`;
     parti.push(or(like(uscite.titolo, testo), like(uscite.editore, testo), like(uscite.ean, testo)));
@@ -29,6 +31,7 @@ export async function uscitePerIlGestore(filtro: FiltroUscite, cerca: string, pa
         editore: uscite.editore,
         categoria: uscite.categoria,
         categoriaFissata: uscite.categoriaFissata,
+        daControllare: motivoDaControllare,
         dataUscita: uscite.dataUscita,
         dataLimite: uscite.dataLimite,
         visibile: uscite.visibile,
@@ -46,6 +49,14 @@ export async function uscitePerIlGestore(filtro: FiltroUscite, cerca: string, pa
     db().select({ n: count() }).from(uscite).where(dove),
   ]);
   return { righe, totale: totale?.n ?? 0 };
+}
+
+export async function quanteDaControllare(): Promise<number> {
+  const [riga] = await db()
+    .select({ n: count() })
+    .from(uscite)
+    .where(sql`(${motivoDaControllare}) IS NOT NULL`);
+  return riga?.n ?? 0;
 }
 
 export const CATEGORIE_USCITE = ['manga', 'fumetti', 'tcg', 'giochi'] as const;
