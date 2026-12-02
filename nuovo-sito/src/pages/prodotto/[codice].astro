@@ -44,8 +44,10 @@ const descrizione =
         <CopertinaProdotto prodotto={prodotto} sfocata={etaDaConfermare} />
       </div>
       <div class="dati">
-        <IntestazioneProdotto prodotto={prodotto} />
-        <DettagliProdotto prodotto={prodotto} />
+        <div class="testa-prodotto">
+          <IntestazioneProdotto prodotto={prodotto} />
+          <DettagliProdotto prodotto={prodotto} />
+        </div>
         <AcquistoProdotto prodotto={prodotto} edizioni={tutteLeEdizioni(prodotto, edizioni)} />
       </div>
       <div class="sotto-copertina">
@@ -83,17 +85,18 @@ const descrizione =
     .posto-copertina {
       grid-area: copertina;
     }
-    /* il riquadro Prenota (ultimo) si allunga fino al fondo del ritiro: le due colonne finiscono insieme */
+    /* il riquadro Prenota si allunga fino al fondo del ritiro: le due colonne finiscono insieme */
     .dati {
       grid-area: dati;
-      grid-template-rows: auto auto 1fr;
+      grid-template-rows: auto 1fr;
     }
     .sotto-copertina {
       grid-area: ritiro;
       align-self: start;
     }
   }
-  .dati {
+  .dati,
+  .testa-prodotto {
     min-width: 0;
     display: grid;
     gap: 1.1rem;
