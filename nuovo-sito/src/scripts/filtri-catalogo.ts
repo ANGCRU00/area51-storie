@@ -1,4 +1,4 @@
-/* Filtri del catalogo senza ricaricare la pagina.
+/* Filtri del catalogo senza ricaricare la pagina. (Gira nel browser: lo carica PaginaCatalogo.astro con <script>.)
  I gestori sono collegati al documento (non ai singoli elementi), così funzionano anche dopo che barra e risultati
  vengono sostituiti. Senza JavaScript il modulo funziona comunque come un normale modulo GET. */
 const modulo = () => document.getElementById('modulo-filtri') as HTMLFormElement | null;

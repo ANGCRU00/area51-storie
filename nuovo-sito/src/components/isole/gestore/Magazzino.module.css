@@ -1,3 +1,5 @@
+/* Stile proprio della sezione Magazzino (pulsanti delle modalità, campo della pistola, scheda dell'articolo).
+   CSS Modules: ogni classe vale solo per il componente che importa questo file (si usa come css.nome). */
 .magazzino {
   display: grid;
   gap: 0.9rem;

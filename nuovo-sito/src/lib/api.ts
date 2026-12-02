@@ -1,6 +1,7 @@
 /* Aiuti comuni a tutte le interfacce /api: risposte JSON e lettura sicura del corpo della richiesta.
    Regola del progetto: ogni interfaccia dichiara chi può usarla. Quelle pubbliche (come "Chiedicelo") possono solo
-   aggiungere dati, mai leggerli; i controlli per cliente e gestore (soloCliente, soloGestore) arrivano con il login (fase 5). */
+   aggiungere dati, mai leggerli; i controlli per cliente e gestore stanno in permessi.ts (soloCliente, soloGestore).
+   JSON è il formato di testo con cui browser e server si scambiano i dati, es. {"ok": true, "eventi": [...]}. */
 
 export function json(dati: unknown, stato = 200): Response {
   return new Response(JSON.stringify(dati), {

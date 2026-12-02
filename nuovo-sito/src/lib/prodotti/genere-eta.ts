@@ -1,3 +1,5 @@
+/* Genere e 18+ di un prodotto, presi dalla tabella `serie` (proposta AniList confermata dal gestore) tramite il
+   codice della serie. */
 import { db, serie } from '../../db';
 import type { Prodotto } from './tipi';
 

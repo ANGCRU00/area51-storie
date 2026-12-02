@@ -1,5 +1,8 @@
 /* Isola dell'area gestore: eventi e tornei. Crea, modifica, pubblica (o lascia in bozza), elimina, e mostra gli
-   iscritti di ogni evento. Un evento in bozza non si vede sul sito. */
+   iscritti di ogni evento. Un evento in bozza non si vede sul sito.
+   Schema comune alle isole del gestore: chiedono i dati all'interfaccia /api/gestore/... con chiamaGestore
+   (src/lib/gestore-browser.ts), li tengono in useState e li ridisegnano; ogni pulsante richiama l'interfaccia
+   e poi ricarica l'elenco. I controlli veri (permessi, dati validi) li fa sempre il server, non questa isola. */
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { chiamaGestore, dataBreve, euro } from '../../../lib/gestore-browser';
 import css from './Gestore.module.css';

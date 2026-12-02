@@ -1,3 +1,5 @@
+/* Dati della scheda prodotto: il prodotto per codice (prima il magazzino, poi le uscite), gli altri volumi
+   della serie, le altre edizioni e "Ti potrebbe piacere". */
 import { and, asc, eq, gte, like, or, sql, type SQL } from 'drizzle-orm';
 import { articoli, db, uscitaSulSito, uscite } from '../../db';
 import { daArticolo, daUscita } from './conversione';

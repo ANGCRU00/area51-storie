@@ -1,3 +1,5 @@
+/* Stile del cuore dei preferiti in testata. CSS Modules: ogni classe vale solo per il componente che importa
+   questo file (si usa come css.nome). */
 .pulsante {
   position: relative;
 }

@@ -1,3 +1,5 @@
+/* Come presentare un prodotto: reparto per il percorso in alto, righe della tabella dei dettagli, se si prenota
+   o si chiede, se mostrarlo in grigio. */
 import { dataLunga } from './formati';
 import { NOME_CATEGORIA, NOME_GENERE, type Categoria, type Prodotto } from './tipi';
 

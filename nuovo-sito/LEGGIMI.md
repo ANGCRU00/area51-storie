@@ -3,6 +3,9 @@
 Astro 7 (pagine) + React 19 (isole) pubblicato sui **Workers di Cloudflare**, con database **D1** e file su **R2**.
 Niente Tailwind: ogni componente ha il suo CSS. Analisi tecnica completa: vedi CLAUDE.md, sezione "Nuovo sito".
 
+**Non conosci queste tecnologie?** Parti da [GUIDA-AL-CODICE.md](GUIDA-AL-CODICE.md): spiega con parole semplici
+che cosa sono Astro, React, D1, Drizzle, R2 e Better Auth, dove si trova ogni cosa e come leggere i file.
+
 ## Stato: fase 4 (catalogo dal database)
 
 - **Fase 1**: layout comune (`src/layouts/Base.astro`: simboli, sfondo, testata con navicella, ricerca, menu da telefono, piede),

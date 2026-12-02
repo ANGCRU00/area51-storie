@@ -1,6 +1,9 @@
 /* Dati del visitatore su QUESTO dispositivo: preferiti e serie seguite (localStorage).
    Stesse chiavi del sito attuale (js/area51.js), così chi passa dal vecchio al nuovo sito ritrova i preferiti.
-   Chi ha fatto l'accesso ritrova preferiti e serie anche sugli altri dispositivi: vedi "Account collegato" in fondo. */
+   Chi ha fatto l'accesso ritrova preferiti e serie anche sugli altri dispositivi: vedi "Account collegato" in fondo.
+   Questo file gira nel BROWSER (non sul server). localStorage è un piccolo archivio del browser che resta anche
+   chiudendo la pagina; se è bloccato (navigazione privata) i dati restano in `memoria` finché la pagina è aperta.
+   Gli "ascoltatori" sono le parti della pagina da avvisare quando i dati cambiano (es. il numero sul cuore). */
 
 export type Preferito = { k: string; t: string; p: number; l: string; i: string; e: string };
 

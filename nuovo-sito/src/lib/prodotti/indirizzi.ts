@@ -1,3 +1,5 @@
+/* Indirizzi del catalogo con i filtri (es. /catalogo?editore=J-POP&pagina=2) e l'elenco dei filtri scelti da
+   mostrare sopra la griglia. */
 import type { FiltriDellaPagina } from './catalogo';
 import { nomeMese } from './formati';
 import { NOME_CATEGORIA, NOME_GENERE, type Categoria } from './tipi';

@@ -1,3 +1,4 @@
+/* Formati comuni: date in italiano ("24 novembre 2026"), prezzi in euro, oggi e "N giorni fa". */
 import type { Prodotto } from './tipi';
 
 const MESI = [

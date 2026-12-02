@@ -1,5 +1,7 @@
 /* Controllo unico all'ingresso delle interfacce /api (regola del progetto: chiuse per impostazione).
-   Uso: const chi = await soloCliente(contesto); if (chi instanceof Response) return chi; */
+   Uso: const chi = await soloCliente(contesto); if (chi instanceof Response) return chi;
+   Ognuna restituisce o l'utente connesso, o una risposta d'errore già pronta (401 = serve l'accesso,
+   403 = connesso ma senza permesso) che l'interfaccia rimanda subito indietro senza fare altro. */
 import type { APIContext } from 'astro';
 import { errore } from './api';
 import type { UtenteConnesso } from './accesso';

@@ -1,12 +1,15 @@
 ---
 /* Layout comune a tutte le pagine: testa del documento, simboli, sfondo, testata e piede.
-   Una pagina scrive solo il suo contenuto: <Base titolo="..." descrizione="...">...</Base> */
+   Una pagina scrive solo il suo contenuto: <Base titolo="..." descrizione="...">...</Base>
+   Com'è fatto un file .astro: la parte tra le due righe "---" prepara i dati e gira sul server (chi visita non la
+   vede); sotto c'è l'HTML, con i valori inseriti tra graffe {…}; in fondo lo stile, che vale solo per questo file. */
 import '../stili/base.css';
 import Simboli from '../components/comuni/Simboli.astro';
 import Sfondo from '../components/comuni/Sfondo.astro';
 import Testata from '../components/comuni/Testata.astro';
 import Piede from '../components/comuni/Piede.astro';
 
+// cosa si può passare a questo layout (titolo obbligatorio, il resto facoltativo: "?")
 interface Props {
   titolo: string;
   descrizione?: string;
@@ -17,7 +20,7 @@ const {
   titolo,
   descrizione = 'Fumetteria Area 51 a Barletta: manga, fumetti, carte TCG, figure, Warhammer e tornei.',
   indicizza = false,
-} = Astro.props;
+} = Astro.props; // Astro.props = i valori passati da chi usa il layout
 ---
 
 <!doctype html>
@@ -36,6 +39,7 @@ const {
     <Sfondo />
     <Testata />
     <main id="contenuto" class="contenuto">
+      {/* <slot /> = qui finisce il contenuto della pagina che usa questo layout */}
       <slot />
     </main>
     <Piede />

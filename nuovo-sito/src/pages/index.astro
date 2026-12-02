@@ -1,5 +1,6 @@
 ---
-/* Home: apertura, nastro, novità, club, eventi. Novità, uscite ed eventi da D1. */
+/* Home: apertura, nastro, novità, club, eventi. Novità, uscite ed eventi da D1.
+   Ogni file in src/pages è un indirizzo: questo è "/". */
 import Base from '../layouts/Base.astro';
 import Apertura from '../components/home/Apertura.astro';
 import Nastro from '../components/home/Nastro.astro';
@@ -10,7 +11,9 @@ import { prossimiEventi } from '../lib/eventi';
 import { inEvidenzaPerLaHome, perLaHome } from '../lib/prodotti';
 import { impostaCachePaginaDinamica } from '../lib/cache';
 
+// false = la pagina si scrive a ogni visita (dati sempre aggiornati dal database), non una volta per tutte
 export const prerender = false;
+// Promise.all fa partire le due letture dal database insieme e aspetta che finiscano entrambe
 const [{ appena, prossime }, eventi] = await Promise.all([perLaHome(), prossimiEventi(3)]);
 const evidenza = await inEvidenzaPerLaHome(appena, prossime);
 impostaCachePaginaDinamica(Astro.response.headers);
@@ -20,6 +23,7 @@ impostaCachePaginaDinamica(Astro.response.headers);
   titolo="Area 51 Fumetteria | Manga, giochi, carte e collezionismo a Barletta"
   descrizione="Fumetteria Area 51 a Barletta: manga, fumetti, carte TCG, figure, Warhammer e tornei. Viale G. Falcone e P. Borsellino 35."
 >
+  {/* ogni blocco della home è un componente (src/components/home); quello che si passa arriva nei suoi Astro.props */}
   <Apertura ultimo={appena[0]} prossimoEvento={eventi[0]} evidenza={evidenza} />
   <Nastro />
   <Novita appena={appena} prossime={prossime} />

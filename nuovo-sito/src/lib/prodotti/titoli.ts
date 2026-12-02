@@ -1,3 +1,5 @@
+/* Dal titolo Starshop (es. "NARUTO COLOR NEW EDITION 22") ricava serie, numero del volume ed edizione
+   (Standard, Variant, Deluxe…). */
 import type { Categoria } from './tipi';
 
 type SerieEVolume = { serie: string; volume: string | null };

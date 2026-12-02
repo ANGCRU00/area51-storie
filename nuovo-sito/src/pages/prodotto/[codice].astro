@@ -1,5 +1,6 @@
 ---
-/* Scheda prodotto: /prodotto/<EAN o codice Starshop>. Solo dati di fatto: niente descrizioni Starshop né prezzi B2B. */
+/* Scheda prodotto: /prodotto/<EAN o codice Starshop>. Solo dati di fatto: niente descrizioni Starshop né prezzi B2B.
+   [codice] nel nome del file = parte variabile dell'indirizzo, che arriva in Astro.params.codice. */
 import Base from '../../layouts/Base.astro';
 import Percorso from '../../components/comuni/Percorso.astro';
 import AzioniPrenota from '../../components/prodotti/AzioniPrenota.astro';
@@ -22,10 +23,12 @@ import {
 export const prerender = false;
 
 const scheda = await trovaProdotto(Astro.params.codice ?? '');
+// codice inesistente: si mostra la pagina 404 restando sullo stesso indirizzo
 if (!scheda) return Astro.rewrite('/404');
 impostaCachePaginaDinamica(Astro.response.headers);
 
 const { prodotto, altri, edizioni, simili } = scheda;
+// titoli 18+: copertina sfocata e richiesta di conferma finché non c'è il cookie della maggiore età
 const etaDaConfermare = prodotto.perAdulti && Astro.cookies.get(COOKIE_ETA_CONFERMATA)?.value !== '1';
 const reparto = repartoDi(prodotto);
 const descrizione =

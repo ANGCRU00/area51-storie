@@ -1,6 +1,7 @@
 /* Variabili di stile del sito: colori, caratteri, misure, ombre.
    Tutti i componenti usano solo queste variabili, così l'aspetto resta coerente (stile "Notte stellata").
-   Valori presi dal sito attuale (sito/sorgenti/tailwind.config.js). */
+   Valori presi dal sito attuale (sito/sorgenti/tailwind.config.js).
+   Si usano così: color: var(--lime). Cambiando un valore qui cambia in tutto il sito. */
 :root {
   /* Colori */
   --lime: #b9e62e;

@@ -1,3 +1,5 @@
+/* Stile dell'isola NuoviArrivi della home ("Appena usciti" / "Prossime uscite"). CSS Modules: ogni classe vale
+   solo per il componente che importa questo file (si usa come css.nome). */
 .scelta {
   display: flex;
   flex-wrap: wrap;

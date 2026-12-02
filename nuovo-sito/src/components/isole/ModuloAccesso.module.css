@@ -1,3 +1,5 @@
+/* Stile dell'isola ModuloAccesso (accedi, registrati, password). CSS Modules: ogni classe vale solo per il
+   componente che importa questo file (si usa come css.nome). */
 .modulo {
   display: grid;
   gap: 1rem;

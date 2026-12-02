@@ -1,4 +1,7 @@
-/* Isola: il cuore dei preferiti in testata, con il numero di preferiti salvati su questo dispositivo. */
+/* Isola: il cuore dei preferiti in testata, con il numero di preferiti salvati su questo dispositivo.
+   useSyncExternalStore tiene il numero allineato con l'archivio del browser (src/lib/negozio.ts): quando un'altra
+   parte della pagina aggiunge un preferito, il numero qui si aggiorna da solo. css.xxx = classi di
+   PulsantePreferiti.module.css (CSS Modules: valgono solo per questo componente). */
 import { useSyncExternalStore } from 'react';
 import { ascolta, preferiti } from '../../lib/negozio';
 import css from './PulsantePreferiti.module.css';

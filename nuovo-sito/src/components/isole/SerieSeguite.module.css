@@ -1,3 +1,5 @@
+/* Stile dell'isola SerieSeguite (sezione "Serie che segui" dell'account). CSS Modules: ogni classe vale solo
+   per il componente che importa questo file (si usa come css.nome). */
 .vuoto,
 .nessuna {
   color: var(--testo-tenue);

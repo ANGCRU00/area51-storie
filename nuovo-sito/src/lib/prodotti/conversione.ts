@@ -1,3 +1,5 @@
+/* Da una riga del database (articolo del magazzino o uscita) a un `Prodotto`, l'oggetto unico che usano tutte
+   le pagine: categoria del sito, serie e volume, disponibilità, indirizzo della copertina. */
 import type { Articolo, Uscita } from '../../db';
 import { giorniFa, oggi } from './formati';
 import { autoreLeggibile, edizione, serieEVolume } from './titoli';

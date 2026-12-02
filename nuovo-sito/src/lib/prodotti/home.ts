@@ -1,3 +1,5 @@
+/* Prodotti della home: appena arrivati in negozio o usciti da poco, e prossime uscite (solo con copertina, mai
+   titoli 18+). */
 import { and, asc, desc, eq, gte, inArray, lte, sql } from 'drizzle-orm';
 import { articoli, db, uscitaSulSito, uscite } from '../../db';
 import { daArticolo, daUscita } from './conversione';

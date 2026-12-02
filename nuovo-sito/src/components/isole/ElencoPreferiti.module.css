@@ -1,3 +1,5 @@
+/* Stile dell'isola ElencoPreferiti (sezione Preferiti dell'account). CSS Modules: ogni classe vale solo per il
+   componente che importa questo file (si usa come css.nome). */
 .vuoto {
   color: var(--testo-tenue);
   font-weight: 600;

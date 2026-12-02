@@ -1,3 +1,4 @@
+/* Tipi e nomi comuni dei prodotti: categorie, generi, disponibilità con i loro testi, e il tipo `Prodotto`. */
 import { GENERI } from '../../db';
 
 export { GENERI };

@@ -1,6 +1,11 @@
 /* Tabelle del database D1, descritte con Drizzle. È l'unica fonte: le migrazioni in migrazioni/ si generano da qui
    con `npm run db:genera`, e il codice del sito usa questi tipi per leggere e scrivere.
-   Date come testo ISO (YYYY-MM-DD per i giorni, YYYY-MM-DDTHH:MM:SSZ per gli istanti), sì/no come 0/1. */
+   Date come testo ISO (YYYY-MM-DD per i giorni, YYYY-MM-DDTHH:MM:SSZ per gli istanti), sì/no come 0/1.
+   Come leggere una tabella: sqliteTable('nome_nel_database', { campi }). Ogni campo dice il tipo: text (testo),
+   integer (numero intero; con mode 'boolean' = sì/no), real (numero con la virgola). .notNull() = obbligatorio,
+   .default(...) = valore se non indicato, .primaryKey() = identificativo unico della riga, .references(...) = punta a
+   una riga di un'altra tabella (onDelete 'cascade' = se si cancella quella, si cancella anche questa). index = indice
+   per cercare più in fretta; check = regola che il database controlla. Dopo una modifica qui: npm run db:genera. */
 import { sql } from 'drizzle-orm';
 import { check, index, integer, primaryKey, real, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 

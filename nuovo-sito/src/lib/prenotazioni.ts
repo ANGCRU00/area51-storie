@@ -1,5 +1,6 @@
 /* Prenotazioni dei clienti con account: qualsiasi prodotto visibile sul sito (magazzino, prossime uscite, uscite
    già uscite), tranne quelli che Starshop non vende (non ordinabili o esauriti presso il distributore). Valgono quando il negozio le conferma: per ciò che non è a scaffale il negozio verifica se può averlo. */
+// Drizzle: and/eq/inArray costruiscono le condizioni (WHERE) delle richieste al database, count conta le righe
 import { and, count, desc, eq, inArray } from 'drizzle-orm';
 import { db, prenotazioni, type Prenotazione } from '../db';
 import type { UtenteConnesso } from './accesso';
@@ -13,6 +14,8 @@ const STATI_ATTIVI = ['richiesta', 'confermata', 'arrivata'] as const;
 export type EsitoPrenotazione =
   { ok: true; prenotazione: Prenotazione } | { ok: false; errore: string; stato: number };
 
+/* Esempio di lettura con Drizzle: "dalla tabella prenotazioni prendi l'id della prima riga di questo cliente,
+   per questo codice, in uno stato attivo". Il risultato è un elenco: [esistente] prende il primo (o niente). */
 async function prenotazioneAttiva(utenteId: string, codice: string) {
   const [esistente] = await db()
     .select({ id: prenotazioni.id })

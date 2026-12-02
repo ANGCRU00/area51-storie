@@ -1,3 +1,5 @@
+/* Stile comune a tutte le isole dell'area gestore (barre dei filtri, elenchi, pulsanti, moduli). CSS Modules:
+   ogni classe vale solo per il componente che importa questo file (si usa come css.nome). */
 .barra {
   display: flex;
   flex-wrap: wrap;

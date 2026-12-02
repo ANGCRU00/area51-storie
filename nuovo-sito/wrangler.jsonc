@@ -5,13 +5,18 @@
 // In locale (npm run dev) D1 e R2 sono simulati nella cartella .wrangler, senza account Cloudflare.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
+  // nome del Worker su Cloudflare
   "name": "area51",
+  // versione delle regole di Cloudflare a cui il codice si appoggia (si aggiorna di rado, a mano)
   "compatibility_date": "2026-11-20",
   "compatibility_flags": ["nodejs_compat"],
+  // registro degli errori e dei messaggi, consultabile nel pannello di Cloudflare
   "observability": { "enabled": true },
+  // il database: nel codice si chiama env.DB (vedi src/db/index.ts); migrations_dir = dove stanno le migrazioni
   "d1_databases": [
     { "binding": "DB", "database_name": "area51", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrazioni" }
   ],
+  // lo spazio dei file (copertine, foto del profilo): nel codice si chiama env.FILE
   "r2_buckets": [
     { "binding": "FILE", "bucket_name": "area51-file" }
   ],
