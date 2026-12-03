@@ -207,6 +207,9 @@ legend { display: block; margin-bottom: 6px; padding: 0; font-family: "Archivo-B
 .slide figcaption { margin: 8px 0; font-size: 15px; overflow-wrap: anywhere; }
 .slide button { width: 100%; }
 .salva-tutte { width: 100%; margin-top: 8px; font-size: 18px; }
+.giorno { margin-top: 12px; padding: 10px 12px 12px; border: 3px solid var(--scuro); background: rgba(20, 12, 43, .35); }
+.giorno label { font-family: "Archivo-Black-Expanded", system-ui, sans-serif; text-transform: uppercase; font-size: 15px; }
+.giorno-riga { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 150px); gap: 8px; }
 #esito { min-height: 24px; margin: 12px 0 0; }
 @media (min-width: 900px) {
   .salva-tutte { width: auto; }
@@ -226,6 +229,7 @@ legend { display: block; margin-bottom: 6px; padding: 0; font-family: "Archivo-B
     <button type="button" role="tab" id="tab-torneo" data-tab="torneo" aria-controls="p-torneo" aria-selected="false" tabindex="-1"><i style="background: #140C2B"></i>Torneo</button>
     <button type="button" role="tab" id="tab-chiusura" data-tab="chiusura" aria-controls="p-chiusura" aria-selected="false" tabindex="-1"><i style="background: #9C94B8"></i>Chiusura</button>
     <button type="button" role="tab" id="tab-evento" data-tab="evento" aria-controls="p-evento" aria-selected="false" tabindex="-1"><i style="background: #1A0E3D"></i>Evento</button>
+    <button type="button" role="tab" id="tab-settimana" data-tab="settimana" aria-controls="p-settimana" aria-selected="false" tabindex="-1"><i style="background: #FFE45C"></i>Programma della settimana</button>
   </div>
 
   <div class="colonne" id="vista-uscite" role="tabpanel" aria-labelledby="tab-uscite">
@@ -388,6 +392,135 @@ legend { display: block; margin-bottom: 6px; padding: 0; font-family: "Archivo-B
         </div>
       </fieldset>
 
+      <!-- Programma della settimana -->
+      <fieldset id="p-settimana" role="tabpanel" aria-labelledby="tab-settimana" hidden>
+        <div class="campo coppia">
+          <div class="campo">
+            <label for="w-titolo">Titolo</label>
+            <input type="text" id="w-titolo" placeholder="PROGRAMMA" autocapitalize="characters">
+          </div>
+          <div class="campo">
+            <label for="w-sotto">Sottotitolo</label>
+            <input type="text" id="w-sotto" placeholder="DELLA SETTIMANA" autocapitalize="characters">
+          </div>
+        </div>
+        <div class="campo">
+          <label for="w-dal">Settimana (facoltativa)</label>
+          <p class="aiuto">Scegli un giorno qualsiasi della settimana: compaiono le date da lunedì a sabato.</p>
+          <input type="date" id="w-dal">
+        </div>
+        <div class="campo">
+          <p class="aiuto" id="aiuto-giorni">Per ogni giorno scrivi cosa c'è (facoltativo) e scegli un'icona. Il nome del gioco scrivilo nel testo. I testi lunghi vanno a capo e si rimpiccioliscono da soli.</p>
+        <div class="giorno">
+          <label for="w-testo-1">Lunedì</label>
+          <div class="giorno-riga">
+            <input type="text" id="w-testo-1" autocapitalize="characters" aria-describedby="aiuto-giorni">
+            <select id="w-icona-1" aria-label="Icona di lunedì">
+              <option value="">Nessuna icona</option>
+              <option value="carte">Carte da gioco</option>
+              <option value="torneo">Torneo (coppa)</option>
+              <option value="arrivi">Nuovi arrivi (pacco)</option>
+              <option value="manga">Manga e fumetti</option>
+              <option value="dado">Dado (giochi)</option>
+              <option value="pittura">Pittura e modellismo</option>
+              <option value="evento">Evento (calendario)</option>
+              <option value="chiuso">Chiuso (alieno triste)</option>
+            </select>
+          </div>
+        </div>
+        <div class="giorno">
+          <label for="w-testo-2">Martedì</label>
+          <div class="giorno-riga">
+            <input type="text" id="w-testo-2" autocapitalize="characters" aria-describedby="aiuto-giorni">
+            <select id="w-icona-2" aria-label="Icona di martedì">
+              <option value="">Nessuna icona</option>
+              <option value="carte">Carte da gioco</option>
+              <option value="torneo">Torneo (coppa)</option>
+              <option value="arrivi">Nuovi arrivi (pacco)</option>
+              <option value="manga">Manga e fumetti</option>
+              <option value="dado">Dado (giochi)</option>
+              <option value="pittura">Pittura e modellismo</option>
+              <option value="evento">Evento (calendario)</option>
+              <option value="chiuso">Chiuso (alieno triste)</option>
+            </select>
+          </div>
+        </div>
+        <div class="giorno">
+          <label for="w-testo-3">Mercoledì</label>
+          <div class="giorno-riga">
+            <input type="text" id="w-testo-3" autocapitalize="characters" aria-describedby="aiuto-giorni">
+            <select id="w-icona-3" aria-label="Icona di mercoledì">
+              <option value="">Nessuna icona</option>
+              <option value="carte">Carte da gioco</option>
+              <option value="torneo">Torneo (coppa)</option>
+              <option value="arrivi">Nuovi arrivi (pacco)</option>
+              <option value="manga">Manga e fumetti</option>
+              <option value="dado">Dado (giochi)</option>
+              <option value="pittura">Pittura e modellismo</option>
+              <option value="evento">Evento (calendario)</option>
+              <option value="chiuso">Chiuso (alieno triste)</option>
+            </select>
+          </div>
+        </div>
+        <div class="giorno">
+          <label for="w-testo-4">Giovedì</label>
+          <div class="giorno-riga">
+            <input type="text" id="w-testo-4" autocapitalize="characters" aria-describedby="aiuto-giorni">
+            <select id="w-icona-4" aria-label="Icona di giovedì">
+              <option value="">Nessuna icona</option>
+              <option value="carte">Carte da gioco</option>
+              <option value="torneo">Torneo (coppa)</option>
+              <option value="arrivi">Nuovi arrivi (pacco)</option>
+              <option value="manga">Manga e fumetti</option>
+              <option value="dado">Dado (giochi)</option>
+              <option value="pittura">Pittura e modellismo</option>
+              <option value="evento">Evento (calendario)</option>
+              <option value="chiuso">Chiuso (alieno triste)</option>
+            </select>
+          </div>
+        </div>
+        <div class="giorno">
+          <label for="w-testo-5">Venerdì</label>
+          <div class="giorno-riga">
+            <input type="text" id="w-testo-5" autocapitalize="characters" aria-describedby="aiuto-giorni">
+            <select id="w-icona-5" aria-label="Icona di venerdì">
+              <option value="">Nessuna icona</option>
+              <option value="carte">Carte da gioco</option>
+              <option value="torneo">Torneo (coppa)</option>
+              <option value="arrivi">Nuovi arrivi (pacco)</option>
+              <option value="manga">Manga e fumetti</option>
+              <option value="dado">Dado (giochi)</option>
+              <option value="pittura">Pittura e modellismo</option>
+              <option value="evento">Evento (calendario)</option>
+              <option value="chiuso">Chiuso (alieno triste)</option>
+            </select>
+          </div>
+        </div>
+        <div class="giorno">
+          <label for="w-testo-6">Sabato</label>
+          <div class="giorno-riga">
+            <input type="text" id="w-testo-6" autocapitalize="characters" aria-describedby="aiuto-giorni">
+            <select id="w-icona-6" aria-label="Icona di sabato">
+              <option value="">Nessuna icona</option>
+              <option value="carte">Carte da gioco</option>
+              <option value="torneo">Torneo (coppa)</option>
+              <option value="arrivi">Nuovi arrivi (pacco)</option>
+              <option value="manga">Manga e fumetti</option>
+              <option value="dado">Dado (giochi)</option>
+              <option value="pittura">Pittura e modellismo</option>
+              <option value="evento">Evento (calendario)</option>
+              <option value="chiuso">Chiuso (alieno triste)</option>
+            </select>
+          </div>
+        </div>
+          <label class="spunta"><input type="checkbox" id="w-vuoti"> Nascondi i giorni senza testo né icona</label>
+        </div>
+        <div class="campo">
+          <label for="w-saluto">Invito in basso</label>
+          <input type="text" id="w-saluto" placeholder="VI ASPETTIAMO IN NEGOZIO" autocapitalize="characters">
+        </div>
+      </fieldset>
+
       <!-- Chiusura -->
       <fieldset id="p-chiusura" role="tabpanel" aria-labelledby="tab-chiusura" hidden>
         <p class="aiuto">Per un giorno solo lascia vuoto "Fino al".</p>
@@ -437,7 +570,7 @@ legend { display: block; margin-bottom: 6px; padding: 0; font-family: "Archivo-B
   var VIOLA = '#5B21B6', LIME = '#B9E62E', SCURO = '#140C2B', BIANCO = '#FFFFFF', LILLA = '#E4DDF3', GRIGIO = '#9C94B8', CHIARO = '#F1ECFB';
   var BLACK = '"Archivo-Black-Expanded"', BOLD = '"Archivo-Bold"';
   var CHIAVE = 'area51-storie-v1';
-  var CAMPI = ['post-titolo', 'post-fascia', 'post-invito', 't-gioco', 't-nome', 't-sub', 't-formato', 't-data', 't-ora', 't-posti', 't-premi', 't-invito', 'c-dal', 'c-al', 'c-riga1', 'c-riga2', 'c-saluto', 'e-titolo', 'e-testo', 'e-sotto', 'e-data', 'e-ora', 'e-saluto'];
+  var CAMPI = ['post-titolo', 'post-fascia', 'post-invito', 't-gioco', 't-nome', 't-sub', 't-formato', 't-data', 't-ora', 't-posti', 't-premi', 't-invito', 'c-dal', 'c-al', 'c-riga1', 'c-riga2', 'c-saluto', 'e-titolo', 'e-testo', 'e-sotto', 'e-data', 'e-ora', 'e-saluto', 'w-titolo', 'w-sotto', 'w-dal', 'w-saluto', 'w-testo-1', 'w-testo-2', 'w-testo-3', 'w-testo-4', 'w-testo-5', 'w-testo-6', 'w-icona-1', 'w-icona-2', 'w-icona-3', 'w-icona-4', 'w-icona-5', 'w-icona-6'];
   var GIOCHI = {
     magic: ['MAGIC', 'THE GATHERING'],
     pokemon: ['POKÉMON', 'GIOCO DI CARTE COLLEZIONABILI'],
@@ -445,13 +578,13 @@ legend { display: block; margin-bottom: 6px; padding: 0; font-family: "Archivo-B
     onepiece: ['ONE PIECE', 'CARD GAME'],
     altro: ['', '']
   };
-  var NOMI_TAB = { uscite: 'post uscite', post: 'nuovo post', torneo: 'torneo', chiusura: 'chiusura', evento: 'evento' };
-  var COLORI_TAB = { uscite: '#5B21B6', post: '#5B21B6', torneo: '#140C2B', chiusura: '#9C94B8', evento: '#1A0E3D' };
+  var NOMI_TAB = { uscite: 'post uscite', post: 'nuovo post', torneo: 'torneo', chiusura: 'chiusura', evento: 'evento', settimana: 'programma della settimana' };
+  var COLORI_TAB = { uscite: '#5B21B6', post: '#5B21B6', torneo: '#140C2B', chiusura: '#9C94B8', evento: '#1A0E3D', settimana: '#1A0E3D' };
 
   function el(id) { return document.getElementById(id); }
   var tela = el('storia'), esito = el('s-esito'), bottoneSalva = el('salva');
   var tela2 = el('storia2'), PAGINA = 1;
-  var TITOLO_LUNGO = 40;   /* oltre questi caratteri ("/" escluse) il titolo va a capo da solo e, se c'è un testo, il testo va in una seconda storia */
+  var TITOLO_LUNGO = 40;   /* oltre questi caratteri (senza "/"), se c'è un testo, il testo va in una seconda storia */
   var linguetta = 'uscite';
   var foto = null;            /* mai salvata */
   /* Illustrazioni standard per gioco (ritagliate quadrate 1080x1080, senza loghi): Magic, One Piece, Pokémon e Riftbound */
@@ -917,12 +1050,10 @@ legend { display: block; margin-bottom: 6px; padding: 0; font-family: "Archivo-B
 
     /* titolo luminoso (sempre lo stesso stile); se è lungo (più di 40 caratteri, senza "/") va a capo da solo e si rimpicciolisce fino a starci */
     var titoloTesto = grezzo('e-titolo').toLocaleUpperCase('it'), alto, t;   /* il titolo è facoltativo: senza, niente scritta luminosa */
-    if (titoloLungo(titoloTesto)) {
+    if (titoloTesto.length > 40 && titoloTesto.indexOf('/') < 0) {
       var spazio = (q ? 1450 : 1570) - (haSotto ? 100 : 0) - TY - 20, px = 100, righe = [];
-      var pezzi = titoloTesto.split('/').map(function (r) { return r.trim(); }).filter(Boolean);   /* "/" resta un a capo voluto */
       for (; px >= 28; px -= 2) {
-        usa(BLACK, px); righe = [];
-        pezzi.forEach(function (pz) { aCapoLargo(pz, 900, 0).forEach(function (r) { righe.push(r); }); });
+        usa(BLACK, px); righe = aCapoLargo(titoloTesto, 900, 0);
         if (righe.length * px * 1.06 <= spazio) { break; }
       }
       t = { righe: righe, px: px };
@@ -999,10 +1130,9 @@ legend { display: block; margin-bottom: 6px; padding: 0; font-family: "Archivo-B
   }
 
   /* Evento su due storie: titolo lungo + testo. La prima storia ha titolo, data e saluto; la seconda solo il testo. */
-  /* lunghezza del titolo senza le "/" (che servono solo per andare a capo) */
-  function titoloLungo(titolo) { return titolo.replace(/\//g, '').trim().length > TITOLO_LUNGO; }
   function eventoDuePagine() {
-    return !!grezzo('e-testo') && titoloLungo(grezzo('e-titolo'));
+    var titolo = grezzo('e-titolo');
+    return !!grezzo('e-testo') && titolo.length > TITOLO_LUNGO && titolo.indexOf('/') < 0;
   }
   function disegnaTestoEvento() {
     var cielo = ctx.createLinearGradient(0, 0, 0, H);
@@ -1036,6 +1166,200 @@ legend { display: block; margin-bottom: 6px; padding: 0; font-family: "Archivo-B
     });
   }
 
+  /* ---------- Storia: programma della settimana (notte, come l'Evento) ---------- */
+  var GIALLO = '#FFE45C';
+  var SIGLE = ['LUN', 'MAR', 'MER', 'GIO', 'VEN', 'SAB'];
+  function lunediDi(d) { var l = new Date(d.getFullYear(), d.getMonth(), d.getDate()); l.setDate(l.getDate() - (l.getDay() + 6) % 7); return l; }
+  function tondo(x, y, w, h, r) { ctx.beginPath(); if (ctx.roundRect) { ctx.roundRect(x, y, w, h, r); } else { ctx.rect(x, y, w, h); } }
+  function pieno(colore, spessore) { ctx.fillStyle = colore; ctx.fill(); ctx.strokeStyle = SCURO; ctx.lineWidth = spessore || 5; ctx.lineJoin = 'round'; ctx.stroke(); }
+  function stella(cx, cy, punte, fuori, dentro) {
+    var p = [];
+    for (var i = 0; i < punte * 2; i++) { var a = Math.PI * i / punte - Math.PI / 2, r = i % 2 ? dentro : fuori; p.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]); }
+    poligono(p);
+  }
+
+  /* Icone nostre (non loghi ufficiali): forme piene, bordo inchiostro, lime / viola / giallo. Disegnate in un riquadro 100x100. */
+  var ICONE = {
+    carte: function () {
+      ruota(46, 54, -16, function () { tondo(22, 18, 46, 66, 7); pieno(VIOLA); stella(45, 51, 4, 12, 5); pieno(LIME, 3); });
+      ruota(56, 52, 12, function () {
+        tondo(34, 18, 46, 66, 7); pieno(BIANCO);
+        ctx.beginPath(); ctx.rect(40, 25, 34, 28); pieno(LIME, 3);
+        rettangolo(40, 60, 34, 5, SCURO); rettangolo(40, 70, 22, 5, SCURO);
+      });
+    },
+    torneo: function () {
+      ctx.beginPath(); ctx.moveTo(31, 24); ctx.bezierCurveTo(10, 24, 12, 52, 35, 52); ctx.lineTo(35, 45); ctx.bezierCurveTo(21, 44, 20, 31, 31, 31); ctx.closePath(); pieno(GIALLO, 4);
+      ctx.beginPath(); ctx.moveTo(69, 24); ctx.bezierCurveTo(90, 24, 88, 52, 65, 52); ctx.lineTo(65, 45); ctx.bezierCurveTo(79, 44, 80, 31, 69, 31); ctx.closePath(); pieno(GIALLO, 4);
+      ctx.beginPath(); ctx.rect(44, 62, 12, 16); pieno(GIALLO);
+      ctx.beginPath(); ctx.moveTo(28, 16); ctx.lineTo(72, 16); ctx.lineTo(70, 42); ctx.quadraticCurveTo(68, 66, 50, 66); ctx.quadraticCurveTo(32, 66, 30, 42); ctx.closePath(); pieno(GIALLO);
+      stella(50, 38, 5, 12, 5); pieno(LIME, 3);
+      tondo(28, 76, 44, 14, 3); pieno(VIOLA);
+    },
+    arrivi: function () {
+      poligono([[16, 42], [34, 30], [86, 30], [68, 42]]); pieno('#FFF0A0');
+      poligono([[68, 42], [86, 30], [86, 72], [68, 86]]); pieno('#E3BC2E');
+      ctx.beginPath(); ctx.rect(16, 42, 52, 44); pieno(GIALLO);
+      poligono([[36, 42], [48, 42], [66, 30], [54, 30]]); pieno(LIME, 3);
+      ctx.beginPath(); ctx.rect(36, 42, 12, 44); pieno(LIME, 3);
+      stella(22, 22, 8, 16, 9); pieno(VIOLA, 4);
+    },
+    manga: function () {
+      ctx.beginPath(); ctx.rect(16, 68, 68, 16); pieno(VIOLA); rettangolo(26, 70, 5, 12, LIME);
+      ruota(50, 59, 3, function () { ctx.beginPath(); ctx.rect(22, 52, 60, 15); pieno(LIME); rettangolo(70, 54, 5, 11, VIOLA); });
+      ruota(48, 43, -5, function () { ctx.beginPath(); ctx.rect(16, 36, 62, 15); pieno(BIANCO); rettangolo(26, 38, 5, 11, VIOLA); rettangolo(36, 41, 30, 5, LIME); });
+      tondo(52, 6, 36, 24, 10); pieno(BIANCO, 4);
+      poligono([[60, 28], [58, 38], [68, 29]]); pieno(BIANCO, 4);
+      rettangolo(58, 27, 9, 4, BIANCO);
+      cerchio(62, 18, 3, SCURO); cerchio(70, 18, 3, SCURO); cerchio(78, 18, 3, SCURO);
+    },
+    dado: function () {
+      poligono([[50, 8], [87, 29], [87, 71], [50, 92], [13, 71], [13, 29]]); pieno(LIME);
+      poligono([[50, 30], [73, 68], [27, 68]]); pieno('#DDF58C', 4);
+      ctx.beginPath();
+      [[50, 30, 50, 8], [50, 30, 13, 29], [50, 30, 87, 29], [27, 68, 13, 29], [27, 68, 13, 71], [27, 68, 50, 92], [73, 68, 87, 29], [73, 68, 87, 71], [73, 68, 50, 92]].forEach(function (l) { ctx.moveTo(l[0], l[1]); ctx.lineTo(l[2], l[3]); });
+      ctx.strokeStyle = SCURO; ctx.lineWidth = 4; ctx.stroke();
+      usa(BLACK, 15); scrivi('20', 50, 57, SCURO, 'centro');
+    },
+    pittura: function () {
+      ctx.beginPath(); ctx.moveTo(20, 74); ctx.bezierCurveTo(6, 74, 6, 92, 22, 92); ctx.bezierCurveTo(40, 92, 52, 84, 40, 78); ctx.closePath(); pieno(LIME, 4);
+      ruota(56, 48, 45, function () {
+        tondo(50, 6, 13, 44, 5); pieno(VIOLA);
+        ctx.beginPath(); ctx.rect(49, 48, 15, 14); pieno('#C9D3DE', 4);
+        ctx.beginPath(); ctx.moveTo(49, 62); ctx.lineTo(64, 62); ctx.quadraticCurveTo(64, 80, 56.5, 92); ctx.quadraticCurveTo(49, 80, 49, 62); ctx.closePath(); pieno(GIALLO, 4);
+      });
+    },
+    evento: function () {
+      tondo(14, 22, 72, 64, 7); pieno(BIANCO);
+      ctx.save(); tondo(14, 22, 72, 64, 7); ctx.clip(); rettangolo(14, 22, 72, 20, VIOLA); ctx.restore();
+      tondo(14, 22, 72, 64, 7); ctx.strokeStyle = SCURO; ctx.lineWidth = 5; ctx.stroke();
+      rettangolo(14, 40, 72, 4, SCURO);
+      tondo(28, 12, 9, 18, 4); pieno(GIALLO, 4); tondo(63, 12, 9, 18, 4); pieno(GIALLO, 4);
+      [[24, 52], [40, 52], [56, 52], [24, 68], [40, 68]].forEach(function (q) { ctx.globalAlpha = .3; rettangolo(q[0], q[1], 11, 10, SCURO); ctx.globalAlpha = 1; });
+      ctx.beginPath(); ctx.rect(55, 64, 20, 17); pieno(LIME, 4);
+    },
+    chiuso: function () { alieno(-4, -2, 108, { triste: true, bordo: true }); }
+  };
+  function icona(nome, cx, cy, lato) {
+    if (!ICONE[nome]) { return; }
+    ctx.save();
+    ctx.translate(cx - lato / 2, cy - lato / 2);
+    ctx.scale(lato / 100, lato / 100);
+    ICONE[nome]();
+    ctx.restore();
+  }
+
+  /* Righe del testo di un giorno: a capo da solo, poi rimpicciolisce finché sta nella riga */
+  /* Prima il carattere nero espanso (fino a 30 px); se non basta, l'Archivo Bold, più stretto, che resta più grande e leggibile */
+  function righeGiorno(testo, largo, alto) {
+    var prove = [[BLACK, alto >= 170 ? 58 : 48, 30], [BOLD, 46, 18]], righe = [], px = 0, fam = BLACK;
+    for (var k = 0; k < prove.length; k++) {
+      fam = prove[k][0];
+      for (px = prove[k][1]; px >= prove[k][2]; px -= 2) {
+        usa(fam, px); righe = aCapoLargo(testo, largo, 0);
+        var piuLarga = righe.reduce(function (m, r) { return Math.max(m, larghezza(r)); }, 0);
+        if (piuLarga <= largo && righe.length * px * 1.12 <= alto) { return { righe: righe, px: px, fam: fam }; }
+      }
+    }
+    return { righe: righe, px: px + 2, fam: fam };
+  }
+
+  function disegnaSettimana() {
+    var cielo = ctx.createLinearGradient(0, 0, 0, H);
+    cielo.addColorStop(0, '#070514'); cielo.addColorStop(.42, '#1A0E3D'); cielo.addColorStop(.75, '#3D1775'); cielo.addColorStop(1, '#4A1C8C');
+    rettangolo(0, 0, W, H, cielo);
+    stelleUfo();
+    marchio(60, 270, MARCHIO_MEDIO);
+
+    /* disco volante in alto a destra con un raggio corto */
+    var raggio = [[805, 430], [915, 430], [1010, 610], [710, 610]];
+    var rg = ctx.createLinearGradient(0, 430, 0, 610);
+    rg.addColorStop(0, 'rgba(185,230,46,.75)'); rg.addColorStop(1, 'rgba(185,230,46,0)');
+    poligono(raggio); ctx.fillStyle = rg; ctx.fill();
+    ctx.save(); ctx.translate(860, 360); ctx.scale(.5, .5); ctx.translate(-860, -360); discoVolante(860, 360); ctx.restore();
+
+    /* titolo luminoso e sottotitolo nella banda scura */
+    var titolo = valore('w-titolo');
+    var tpx = adatta(titolo, 940, BLACK, 116, 0, 48);
+    ruota(540, 500, -3, function () {
+      usa(BLACK, tpx);
+      scrivi(titolo, 68, 508, SCURO, 'sinistra');
+      ctx.save(); ctx.shadowColor = LIME; ctx.shadowBlur = 30;
+      scrivi(titolo, 60, 500, BIANCO, 'sinistra');
+      ctx.restore();
+    });
+    var sotto = valore('w-sotto');
+    var spx = adatta(sotto, 560, BOLD, 44, 5, 26), sw = larghezza(sotto, 5) + 56, sh = spx + 30;
+    rettangolo(60, 580, sw, sh, SCURO);
+    scrivi(sotto, 88, 580 + sh / 2 + 2, LIME, 'sinistra', 5);
+
+    /* date della settimana (facoltative) */
+    var scelta = leggiData(grezzo('w-dal')), lun = scelta ? lunediDi(scelta) : null, date = [];
+    if (lun) {
+      for (var g = 0; g < 6; g++) { var d = new Date(lun); d.setDate(lun.getDate() + g); date.push(d); }
+      var dt = (vocale(date[0]) ? 'DALL’' : 'DAL ') + gm(date[0]) + (vocale(date[5]) ? ' ALL’' : ' AL ') + gm(date[5]);
+      var x0 = 60 + sw + 30, dpx = adatta(dt, W - 60 - x0 - 50, BLACK, 40, 0, 22), dw = larghezza(dt) + 50, dh = dpx + 34;
+      ruota(x0 + dw / 2, 580 + sh / 2, 3, function () {
+        rettangolo(x0 + 8, 580 + sh / 2 - dh / 2 + 8, dw, dh, VIOLA);
+        rettangolo(x0, 580 + sh / 2 - dh / 2, dw, dh, LIME);
+        usa(BLACK, dpx); scrivi(dt, x0 + 25, 580 + sh / 2 + 3, SCURO, 'sinistra');
+      });
+    }
+
+    /* elenco da lunedì a sabato in una scheda (come il Torneo); i giorni vuoti restano, tenui, o si nascondono */
+    var giorni = [];
+    for (var i = 1; i <= 6; i++) {
+      var testo = grezzo('w-testo-' + i).toLocaleUpperCase('it'), ic = el('w-icona-' + i).value;
+      giorni.push({ n: i - 1, testo: testo, icona: ic, vuoto: !testo && !ic });
+    }
+    var mostrati = el('w-vuoti').checked ? giorni.filter(function (x) { return !x.vuoto; }) : giorni;
+    if (!mostrati.length) { mostrati = giorni; }
+    var TOP = 700, BASSO = 1580, X = 60, LARGA = 960, COL = 200, BORDO = 10, SEP = 6;
+    var rh = Math.min(200, Math.floor((BASSO - TOP - BORDO * 2 - SEP * (mostrati.length - 1)) / mostrati.length));
+    var ALTA = BORDO * 2 + rh * mostrati.length + SEP * (mostrati.length - 1);
+    var Y = TOP;   /* con pochi giorni la scheda resta sotto il titolo e l'invito la segue */
+    ruota(X + LARGA / 2, Y + ALTA / 2, -1.5, function () {
+      rettangolo(X + 18, Y + 18, LARGA, ALTA, VIOLA);
+      rettangolo(X, Y, LARGA, ALTA, LIME);
+      rettangolo(X + BORDO, Y + BORDO, LARGA - BORDO * 2, ALTA - BORDO * 2, LILLA);
+      rettangolo(X + BORDO, Y + BORDO, COL, ALTA - BORDO * 2, VIOLA);
+      rettangolo(X + BORDO + COL, Y + BORDO, SEP, ALTA - BORDO * 2, SCURO);
+      var y = Y + BORDO;
+      mostrati.forEach(function (gg, k) {
+        if (k > 0) { rettangolo(X + BORDO, y, LARGA - BORDO * 2, SEP, SCURO); y += SEP; }
+        var cy = y + rh / 2;
+        if (gg.vuoto) { rettangolo(X + BORDO + COL + SEP, y, LARGA - BORDO * 2 - COL - SEP, rh, '#CEC5E4'); }
+        /* giorno: sigla grande e, se c'è la settimana, la data sotto */
+        ctx.globalAlpha = gg.vuoto ? .45 : 1;
+        var cx = X + BORDO + COL / 2;
+        if (date.length) {
+          usa(BLACK, 54); scrivi(SIGLE[gg.n], cx, cy - 18, LIME, 'centro');
+          usa(BOLD, 30); scrivi(gm(date[gg.n]), cx, cy + 30, CHIARO, 'centro');
+        } else {
+          usa(BLACK, 58); scrivi(SIGLE[gg.n], cx, cy + 2, LIME, 'centro');
+        }
+        ctx.globalAlpha = 1;
+        /* icona e testo */
+        var tx = X + BORDO + COL + SEP + 26, fine = X + LARGA - BORDO - 26;
+        if (gg.icona) {
+          var lato = Math.min(132, rh - 8);
+          icona(gg.icona, tx + lato / 2, cy, lato);
+          tx += lato + 18;
+        }
+        if (gg.testo) {
+          var r = righeGiorno(gg.testo, fine - tx, rh - 24), passo = r.px * 1.12;
+          usa(r.fam, r.px);
+          r.righe.forEach(function (riga, j) { scrivi(riga, tx, cy - passo * r.righe.length / 2 + passo * (j + .5) + 2, SCURO, 'sinistra'); });
+        }
+        y += rh;
+      });
+    });
+
+    var saluto = valore('w-saluto');
+    adatta(saluto, 900, BOLD, 34, 8);
+    scrivi(saluto, 540, Math.min(1640, Y + ALTA + 80), LIME, 'centro', 8);
+  }
+
   function disegnaZone() {
     rettangolo(0, 0, W, 250, 'rgba(255,40,80,0.35)');
     rettangolo(0, 1670, W, 250, 'rgba(255,40,80,0.35)');
@@ -1049,6 +1373,7 @@ legend { display: block; margin-bottom: 6px; padding: 0; font-family: "Archivo-B
     if (linguetta === 'post') { disegnaPost(); }
     else if (linguetta === 'torneo') { disegnaTorneo(); }
     else if (linguetta === 'evento') { disegnaEvento(); }
+    else if (linguetta === 'settimana') { disegnaSettimana(); }
     else { disegnaChiusura(); }
     if (conZone) { disegnaZone(); }
   }
@@ -1113,6 +1438,7 @@ legend { display: block; margin-bottom: 6px; padding: 0; font-family: "Archivo-B
   function leggiStato() {
     var s = { linguetta: linguetta };
     CAMPI.forEach(function (id) { s[id] = el(id).value; });
+    s['w-vuoti'] = el('w-vuoti').checked;
     return s;
   }
   function ricorda() {
@@ -1123,6 +1449,7 @@ legend { display: block; margin-bottom: 6px; padding: 0; font-family: "Archivo-B
       var s = JSON.parse(localStorage.getItem(CHIAVE) || 'null');
       if (!s || typeof s !== 'object') { return; }
       CAMPI.forEach(function (id) { if (typeof s[id] === 'string') { el(id).value = s[id]; } });
+      el('w-vuoti').checked = s['w-vuoti'] === true;
       if (NOMI_TAB[s.linguetta]) { linguetta = s.linguetta; }
     } catch (e) { /* memoria non disponibile o illeggibile */ }
   }
@@ -1143,6 +1470,17 @@ legend { display: block; margin-bottom: 6px; padding: 0; font-family: "Archivo-B
     evento: function () {
       return { 'e-titolo': 'FIRMA/COPIE', 'e-sotto': 'CON [OSPITE]', 'e-data': iso(prossimoSabato()), 'e-ora': '17:00', 'e-saluto': 'VI ASPETTIAMO IN NEGOZIO' };
     },
+    settimana: function () {
+      return {
+        'w-titolo': 'PROGRAMMA', 'w-sotto': 'DELLA SETTIMANA', 'w-dal': iso(lunediDi(prossimoSabato())), 'w-saluto': 'VI ASPETTIAMO IN NEGOZIO',
+        'w-testo-1': '', 'w-icona-1': '',
+        'w-testo-2': 'ARRIVANO LE NOVITÀ MANGA', 'w-icona-2': 'arrivi',
+        'w-testo-3': 'TORNEO [GIOCO] ORE [ORA]', 'w-icona-3': 'carte',
+        'w-testo-4': 'SERATA GIOCHI DA TAVOLO', 'w-icona-4': 'dado',
+        'w-testo-5': 'SERATA DI PITTURA [NOME]', 'w-icona-5': 'pittura',
+        'w-testo-6': 'TORNEO [GIOCO] · [FORMATO] · PREMI IN PALIO', 'w-icona-6': 'torneo'
+      };
+    },
     chiusura: function () {
       var d = new Date(); d.setDate(d.getDate() + 14);
       return { 'c-dal': iso(d), 'c-al': '', 'c-riga1': 'CI DISPIACE,', 'c-riga2': 'MA SAREMO CHIUSI', 'c-saluto': 'CI VEDIAMO AL RIENTRO' };
@@ -1160,6 +1498,7 @@ legend { display: block; margin-bottom: 6px; padding: 0; font-family: "Archivo-B
       return 'area51-storia-torneo-' + gioco + (grezzo('t-data') ? '-' + grezzo('t-data') : '') + '.jpg';
     }
     if (linguetta === 'evento') { return 'area51-storia-evento' + (grezzo('e-data') ? '-' + grezzo('e-data') : '') + '.jpg'; }
+    if (linguetta === 'settimana') { return 'area51-storia-programma' + (leggiData(grezzo('w-dal')) ? '-' + iso(lunediDi(leggiData(grezzo('w-dal')))) : '-' + iso(new Date())) + '.jpg'; }
     if (linguetta === 'chiusura') { return 'area51-storia-chiusura' + (grezzo('c-dal') ? '-' + grezzo('c-dal') : '') + '.jpg'; }
     return 'area51-storia-nuovo-post-' + iso(new Date()) + '.jpg';
   }
@@ -1283,6 +1622,7 @@ legend { display: block; margin-bottom: 6px; padding: 0; font-family: "Archivo-B
   });
   Object.keys(STD).forEach(function (k) { var i = new Image(); i.onload = function () { stdImg[k] = i; aggiorna(); }; i.src = STD[k]; });
   el('t-std').addEventListener('change', pianifica);
+  el('w-vuoti').addEventListener('change', pianifica);
   el('post-scatta').addEventListener('click', function () { el('post-foto-camera').click(); });
   el('post-foto-camera').addEventListener('change', caricaFotoPost);
   el('post-foto').addEventListener('change', caricaFotoPost);
